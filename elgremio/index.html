@@ -194,11 +194,11 @@ section[id],footer[id]{scroll-margin-top:70px}
 .vid .bg{position:absolute;inset:-9% 0;background:linear-gradient(rgba(0,0,0,.48),rgba(0,0,0,.48)),url(img/empresa.jpg) center/cover;transform:translateY(var(--py,0px));will-change:transform}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
 .vtag{position:absolute;left:20px;top:18px;z-index:2;font:500 11px var(--tight);letter-spacing:.28em;color:#e6e2d8}
-.play{position:absolute;left:50%;top:50%;z-index:2;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .35s var(--ease)}
-.play:hover{transform:scale(1.1)}
-.play::before,.play::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.7);animation:ring 2.6s ease-out infinite}
-.play::after{animation-delay:1.3s}
-.play svg{margin-left:4px}
+.vplay{position:absolute;left:50%;top:50%;z-index:2;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .35s var(--ease)}
+.vplay:hover{transform:scale(1.1)}
+.vplay::before,.vplay::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.7);animation:ring 2.6s ease-out infinite}
+.vplay::after{animation-delay:1.3s}
+.vplay svg{margin-left:4px}
 @keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(2.1);opacity:0}}
 .vbar{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:14px;padding:14px 20px;color:#d6d3cb;font-size:12px}
 .vbar i{flex:1;height:2px;background:#4a4a46;border-radius:2px;position:relative;overflow:hidden}
@@ -430,7 +430,7 @@ section[id],footer[id]{scroll-margin-top:70px}
 <div class="vid" id="vid" data-r="left">
 <div class="bg" id="vbg"></div>
 <span class="vtag" id="vtag">VIDEO PRÓXIMAMENTE</span>
-<button class="play" id="play" type="button" aria-label="Reproducir video"><svg width="26" height="26" viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+<button class="vplay" id="play" type="button" aria-label="Reproducir video"><svg width="26" height="26" viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
 <div class="vbar" aria-hidden="true"><span>0:00 / 1:00</span><i></i></div>
 </div>
 <div class="qt">
