@@ -86,3 +86,19 @@ html{scroll-behavior:smooth}.xs{scroll-margin-top:70px}
 .anu p{margin:0}.anu .dot{flex:none;width:10px;height:10px;border-radius:50%;background:#8fd19e;animation:pulso 2s infinite}
 .bn small{display:block;margin-top:12px;color:#8a8780}
 #hola{animation:fi .9s}
+
+/* Mejoras visuales del login y portal (animaciones suaves, mismo estilo minimalista) */
+body{background:#0B0B0B radial-gradient(700px circle at 80% 10%,rgba(233,185,73,.08),transparent 60%) no-repeat}
+@keyframes entra{from{opacity:0;transform:translateY(22px)}}
+#vlogin h1,#vlogin form>*{animation:entra .9s cubic-bezier(.2,.7,.2,1) both}
+#vlogin form>*:nth-child(2){animation-delay:.08s}#vlogin form>*:nth-child(3){animation-delay:.14s}#vlogin form>*:nth-child(4){animation-delay:.2s}#vlogin form>*:nth-child(5){animation-delay:.26s}#vlogin form>*:nth-child(6){animation-delay:.32s}#vlogin form>*:nth-child(7){animation-delay:.38s}
+input{transition:border-color .3s,box-shadow .3s}
+input:focus{box-shadow:0 0 0 4px rgba(233,185,73,.12);border-color:#E9B949}
+button[type=submit]{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+button[type=submit]:hover{opacity:1;transform:translateY(-2px);box-shadow:0 10px 30px rgba(233,185,73,.25)}
+.card{transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .4s;animation:entra .8s both}
+.card:hover{transform:translateY(-6px);border-color:#5a5a55;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.card img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.card:hover img{transform:scale(1.05)}
+.card{overflow:hidden}
+.logo{transition:color .3s}.logo:hover{color:#E9B949}
+@media(prefers-reduced-motion:reduce){#vlogin h1,#vlogin form>*,.card{animation:none}}
