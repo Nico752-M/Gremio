@@ -3,34 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>El Gremio — Inicio</title>
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter+Tight:wght@400;500;600&amp;family=Inter:wght@400;500&amp;display=swap">
+<title>El Gremio — Educación empresarial, networking y labor social</title>
+<meta name="description" content="El Gremio es una comunidad empresarial con cuatro pilares: educación empresarial, creación de empresa, networking y labor social. Conoce cómo ser agremiado.">
+<meta name="theme-color" content="#0A0A0A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="El Gremio — Comunidad empresarial">
+<meta property="og:description" content="Educación empresarial, creación de empresa, networking y labor social en una sola comunidad.">
+<meta property="og:locale" content="es_CO">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0A'/%3E%3Crect x='15' y='6' width='2' height='20' rx='1' fill='%23E9B949'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('gr_intro')||matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('nointro')}catch(e){}</script>
+<noscript><style>#intro{display:none!important}#logo{opacity:1!important}</style></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&display=swap">
 <style>
-html{overflow-x:hidden;-webkit-text-size-adjust:100%}
-body{margin:0;background:#F7F1E8 linear-gradient(#0A0A0A,#0A0A0A) top/100% 740px no-repeat}
+:root{--ink:#0A0A0A;--cream:#F7F1E8;--sand:#EFE4D3;--line:#E5DACA;--muted:#55554f;--soft:#8a8a85;--gold:#E9B949;--gold2:#f2c65a;--accent:#8F7340;--brown:#5E5247;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--tight:'Inter Tight','Inter',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:#111;font-family:var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
 a{color:inherit;text-decoration:none}
-.nl:hover{opacity:.55}
-.card .vp{opacity:0;transition:opacity .25s}
-.card:hover .vp{opacity:1}
-.card:hover .im{transform:scale(1.02)}
-.im{transition:transform .4s}
-.hcs{position:absolute;right:32px;bottom:28px;width:540px;display:grid;grid-template-columns:1fr 1fr;gap:12px;z-index:2}
-@media(max-width:1100px){.hcs{position:relative;right:auto;bottom:auto;width:auto;margin:0 24px 24px}}
-.hc{display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:rgba(20,20,20,.72);border:1px solid #333;border-radius:16px;backdrop-filter:blur(6px);transition:background .25s,border-color .25s}
-.hc:hover{background:rgba(44,44,44,.9);border-color:#6a6a66}
-#logo{display:flex;flex-direction:column;align-items:center;gap:clamp(14px,3vw,26px)}
+button{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+section[id],footer[id]{scroll-margin-top:70px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:#fff;color:#111;padding:10px 16px;border-radius:10px;transition:top .2s}
+.skip:focus{top:12px}
+
+/* ===== Reveal ===== */
+.js [data-r]{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0)*1ms)}
+.js [data-r=left]{transform:translateX(-40px)}
+.js [data-r=right]{transform:translateX(40px)}
+.js [data-r=scale]{transform:scale(.94)}
+.js [data-r=fade]{transform:none}
+.js [data-r].in{opacity:1;transform:none}
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.js .wi{display:inline-block;transform:translateY(112%);transition:transform 1s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.js .in .wi,.js .wi.in{transform:none}
+.js .lt{display:inline-block;opacity:0;transform:translateY(55%);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i)*60ms)}
+.js .in .lt{opacity:1;transform:none}
+
+/* ===== Botones ===== */
+.pill{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 28px;border-radius:999px;font:500 15px var(--tight);border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s,box-shadow .3s}
+.pill.sm{height:42px;padding:0 20px;font-size:14px}
+.pill svg{transition:transform .35s var(--ease);flex:none}
+.pill:hover svg{transform:translateX(4px)}
+.pill::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s var(--ease);pointer-events:none}
+.pill:hover::after{transform:translateX(120%)}
+.p-gold{background:var(--gold);color:#111}
+.p-gold:hover{box-shadow:0 10px 34px rgba(233,185,73,.4)}
+.p-dark{background:#111;color:#fff}
+.p-dark:hover{box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.p-light{background:#F4F3F0;color:#111}
+.p-ghost{border-color:rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.04)}
+.p-ghost:hover{border-color:var(--gold);background:rgba(233,185,73,.1)}
+.mag{will-change:transform}
+
+/* ===== Header ===== */
+.hd{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;gap:28px;padding:18px clamp(20px,4vw,40px);color:#fff;transition:background .4s,padding .4s,box-shadow .4s}
+.hd.solid{background:rgba(10,10,10,.74);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);padding-top:11px;padding-bottom:11px;box-shadow:0 1px 0 rgba(255,255,255,.07)}
+.brand{font:600 20px var(--serif);letter-spacing:.38em;opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .4s var(--ease)}
+.hd.solid .brand{opacity:1;transform:none}
+.nav{display:flex;gap:30px;font-size:14.5px;margin-left:auto}
+.nav a{position:relative;padding:6px 0;opacity:.78;transition:opacity .25s}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .35s var(--ease)}
+.nav a:hover,.nav a.on{opacity:1}
+.nav a:hover::after,.nav a.on::after{right:0}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:none;position:relative;cursor:pointer}
+.burger span{position:absolute;left:14px;right:14px;height:1.5px;background:#fff;transition:transform .35s var(--ease),top .35s var(--ease)}
+.burger span:nth-child(1){top:18px}.burger span:nth-child(2){top:25px}
+.open .burger span:nth-child(1){top:21.5px;transform:rotate(45deg)}
+.open .burger span:nth-child(2){top:21.5px;transform:rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:55;background:rgba(10,10,10,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);display:flex;flex-direction:column;justify-content:center;gap:4px;padding:90px 32px 40px;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.open .mnav{opacity:1;visibility:visible}
+.mnav a{font:600 clamp(34px,10vw,52px)/1.25 var(--serif);color:#fff;opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i)*70ms)}
+.mnav a.pill{font:500 15px var(--tight);margin-top:22px;align-self:flex-start;color:#111}
+.open .mnav a{opacity:1;transform:none}
+
+/* ===== Hero ===== */
+.hero{position:relative;min-height:max(100svh,660px);background:var(--ink);color:#fff;display:flex;flex-direction:column;overflow:hidden;border-radius:0 0 clamp(24px,4vw,52px) clamp(24px,4vw,52px)}
+#net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px circle at var(--mx,50%) var(--my,42%),rgba(233,185,73,.14),transparent 62%)}
+.hctr{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:28px;padding:110px 24px 36px}
+.hsub{display:flex;flex-direction:column;align-items:center;gap:28px;will-change:transform,opacity}
+.tag{margin:0;font-size:clamp(16px,1.6vw,19px);line-height:1.6;color:#d6d3cb;max-width:440px}
+.hbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.hch{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 clamp(20px,4vw,40px) 28px;max-width:1280px;width:100%;margin:0 auto}
+.hc{display:flex;flex-direction:column;gap:8px;padding:16px 18px;background:rgba(20,20,20,.62);border:1px solid #333;border-radius:16px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 15px/1.25 var(--tight);transition:transform .35s var(--ease),border-color .3s,background .3s}
+.hc span{font-size:12px;letter-spacing:.24em;color:var(--gold2)}
+.hc:hover{transform:translateY(-5px);border-color:var(--gold);background:rgba(40,36,26,.8)}
+.js .hi{opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i)*110ms)}
+.js .hero.go .hi{opacity:1;transform:none}
+.hero.ready .hi{transition-delay:0s}
+.hero.go .hc.hi{transition:opacity .9s var(--ease),transform .35s var(--ease),border-color .3s,background .3s}
+
+/* Logo animado */
+#logo{position:relative;z-index:90;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,3vw,26px);will-change:transform}
+.js:not(.nointro) #logo{opacity:0}
 .lg-m{display:flex;align-items:center;font-size:clamp(80px,19vw,150px)}
 .lg-w{display:block;padding:0 .14em;clip-path:inset(-30% 0 -30% -30%)}
 .lg-wr{clip-path:inset(-30% -30% -30% 0)}
 .lg-e,.lg-g{display:block}
 .lg-ln{position:relative;width:3px;height:1em;background:linear-gradient(transparent,#e9b949 25%,#fff3cf 42%,#e9b949 60%,transparent);border-radius:50%;box-shadow:0 0 18px 2px rgba(233,185,73,.45)}
 .lg-ln::after{content:"";position:absolute;left:50%;top:42%;width:.7em;height:1.5em;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,233,170,.55),rgba(233,185,73,.18) 45%,transparent);pointer-events:none;animation:lgPulse 3.5s ease-in-out infinite}
-.lg-t{font:500 clamp(18px,4.4vw,36px)/1 'Inter Tight',sans-serif;letter-spacing:.55em;margin-right:-.55em;color:#f2c65a;white-space:nowrap}
+.lg-t{font:500 clamp(18px,4.4vw,36px)/1 var(--tight);letter-spacing:.55em;margin-right:-.55em;color:var(--gold2);white-space:nowrap}
 #logo.play .lg-ln{animation:lgLn .8s cubic-bezier(.6,0,.2,1) both}
 #logo.play .lg-ln::after{animation:lgFlash 1.6s .6s ease-out both,lgPulse 3.5s 2.2s ease-in-out infinite}
 #logo.play .lg-e{animation:lgE 1.2s 1s cubic-bezier(.2,.7,.2,1) both}
@@ -42,306 +120,602 @@ a{color:inherit;text-decoration:none}
 @keyframes lgE{from{transform:translateX(130%);opacity:0}25%{opacity:1}}
 @keyframes lgG{from{transform:translateX(-130%);opacity:0}25%{opacity:1}}
 @keyframes lgT{from{opacity:0;transform:translateY(12px)}}
-@media(prefers-reduced-motion:reduce){.lg-ln::after{animation:none}}
-@keyframes bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
-.sd svg{animation:bob 1.8s ease-in-out infinite}
-@media(max-width:760px){
-.hero{height:auto!important;min-height:600px}
-.hctr{padding:48px 20px 28px!important}
-.hn,.hr2{gap:14px!important;font-size:13px!important}
-.hn a:nth-child(n+3),.hr2 a:first-child{display:none}
-.sd{display:none!important}
-.hcs{grid-template-columns:1fr!important;margin:0 16px 20px!important}
-header{padding:16px 20px!important}
-section:not(#inicio):not(#cartas){padding:56px 20px!important}
-#cartas>div{padding:48px 20px 40px!important}
-.wa{font-size:13px!important;gap:12px!important;padding:10px 10px 10px 18px!important;max-width:calc(100vw - 32px)}
-.igf{transition:transform .3s,box-shadow .3s;animation:igp 3s ease-in-out infinite}.igf:hover{transform:scale(1.1) rotate(-6deg)}@keyframes igp{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.3),0 0 0 0 rgba(17,17,17,.35)}50%{box-shadow:0 10px 30px rgba(0,0,0,.3),0 0 0 12px rgba(17,17,17,0)}}@media(prefers-reduced-motion:reduce){.igf{animation:none}}
-h2{font-size:clamp(32px,10vw,46px)!important;line-height:1.05!important}
+#intro{position:fixed;inset:0;background:var(--ink);z-index:80;cursor:pointer}
+.nointro #intro{display:none}
+
+/* ===== Eyebrow / títulos ===== */
+.eb{display:flex;align-items:center;gap:14px;margin:0;font:500 12px var(--tight);letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.eb::before{content:"";width:0;height:1px;background:currentColor;transition:width 1s .2s var(--ease)}
+.eb.in::before{width:48px}
+.eb.c{justify-content:center}
+.h2{font-size:clamp(38px,6.4vw,76px);line-height:1.02;color:#A8998A}
+.h2 .dk{color:#111}
+.sec{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line)}
+
+/* ===== Estadísticas ===== */
+.stats{padding:clamp(48px,7vw,80px) 0 clamp(36px,5vw,56px)}
+.sg{display:grid;grid-template-columns:repeat(4,1fr)}
+.st{padding:8px clamp(14px,2.4vw,32px);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.st:first-child{border-left:0;padding-left:0}
+.st b{font:600 clamp(54px,8vw,92px)/1 var(--serif);color:#111;font-variant-numeric:tabular-nums}
+.st span{font-size:14px;line-height:1.5;color:var(--muted);max-width:22ch}
+
+/* ===== Marquee ===== */
+.mqw{overflow:hidden;padding:0 0 clamp(64px,9vw,104px);display:flex;flex-direction:column;gap:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.mq{display:flex;width:max-content;gap:14px;animation:mq 50s linear infinite}
+.mq.r{animation-direction:reverse;animation-duration:62s}
+.mqw:hover .mq{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mqc{flex:none;display:flex;align-items:center;gap:12px;height:60px;padding:0 28px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px;letter-spacing:.02em;color:var(--muted);transition:border-color .3s,color .3s,transform .3s var(--ease)}
+.mqc::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.mqc:hover{border-color:var(--accent);color:#111;transform:translateY(-3px)}
+
+/* ===== Pilares ===== */
+.ph-h{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;margin-bottom:clamp(36px,6vw,64px)}
+.pgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4.5vw,64px);background:var(--sand);border-radius:34px;padding:clamp(16px,2.6vw,32px) clamp(16px,2.6vw,32px) clamp(16px,2.6vw,32px) clamp(20px,3.4vw,48px)}
+.pt{display:flex;flex-direction:column;justify-content:center}
+.pb{position:relative;display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #d6c8b3;padding:24px 4px 24px 0;cursor:pointer;color:var(--soft);transition:color .35s}
+.pb:last-child{border-bottom:1px solid #d6c8b3}
+.pb:hover{color:#444}
+.pb[aria-selected=true]{color:#111}
+.pb .r{display:flex;align-items:center;gap:18px}
+.pb .n{font:500 13px var(--tight);letter-spacing:.2em;width:26px;flex:none}
+.pb .t{font:500 clamp(24px,2.9vw,36px)/1.1 var(--tight);letter-spacing:-.02em;transition:transform .45s var(--ease)}
+.pb[aria-selected=true] .t{transform:translateX(6px)}
+.pb .ic{margin-left:auto;flex:none;width:46px;height:46px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;transition:background .35s,color .35s,border-color .35s,transform .45s var(--ease)}
+.pb[aria-selected=true] .ic{background:#111;color:#fff;border-color:#111;transform:rotate(-8deg) scale(1.06)}
+.pb .d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.pb[aria-selected=true] .d{grid-template-rows:1fr}
+.pb .d>span{display:block;overflow:hidden}
+.pb .dp{display:block;margin:14px 0 0 44px;max-width:42ch;font-size:16px;line-height:1.55;color:var(--muted);opacity:0;transform:translateY(8px);transition:opacity .5s .1s,transform .5s .1s var(--ease)}
+.pb[aria-selected=true] .dp{opacity:1;transform:none}
+.pb .bar{position:absolute;left:0;top:-1px;height:2px;width:0;background:#111;pointer-events:none}
+.pb[aria-selected=true] .bar{animation:fill 7s linear forwards}
+.pgrid.paused .bar{animation-play-state:paused}
+@media(hover:hover){.pgrid:hover .bar{animation-play-state:paused}}
+@keyframes fill{to{width:100%}}
+.pv{position:relative;border-radius:24px;overflow:hidden;min-height:460px;background:#1b1b1b}
+.pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0;transform:scale(1.1);transition:opacity .9s var(--ease),transform 8s linear}
+.pv img.on{opacity:1;transform:scale(1)}
+.pvn{position:absolute;top:20px;left:20px;z-index:2;font:500 12px var(--tight);letter-spacing:.26em;color:#fff;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:8px 14px;border-radius:999px}
+.pvi{position:absolute;left:clamp(12px,1.6vw,20px);right:clamp(12px,1.6vw,20px);bottom:clamp(12px,1.6vw,20px);z-index:2;padding:clamp(18px,2.4vw,28px);color:#fff;display:flex;flex-direction:column;gap:14px;background:rgba(10,10,10,.74);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.12);border-radius:18px}
+.pvi h3{font-size:clamp(28px,3.2vw,40px);line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chp{padding:8px 15px;border-radius:999px;font-size:13px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.26)}
+.pvl{align-self:flex-start;font:500 14px var(--tight);display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:3px;transition:gap .3s var(--ease),border-color .3s}
+.pvl:hover{gap:14px;border-color:var(--gold)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.pvi.sw>*{animation:up .7s var(--ease) both}
+.pvi.sw>*:nth-child(2){animation-delay:.08s}.pvi.sw>*:nth-child(3){animation-delay:.16s}
+
+/* ===== Qué es ===== */
+.qe .wrap{display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,72px);align-items:center}
+.vid{flex:1.2 1 480px;position:relative;aspect-ratio:16/10;border-radius:26px;overflow:hidden;background:#111;box-shadow:0 30px 70px rgba(0,0,0,.18)}
+.vid .bg{position:absolute;inset:-9% 0;background:linear-gradient(rgba(0,0,0,.48),rgba(0,0,0,.48)),url(img/empresa.jpg) center/cover;transform:translateY(var(--py,0px));will-change:transform}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+.vtag{position:absolute;left:20px;top:18px;z-index:2;font:500 11px var(--tight);letter-spacing:.28em;color:#e6e2d8}
+.play{position:absolute;left:50%;top:50%;z-index:2;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .35s var(--ease)}
+.play:hover{transform:scale(1.1)}
+.play::before,.play::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.7);animation:ring 2.6s ease-out infinite}
+.play::after{animation-delay:1.3s}
+.play svg{margin-left:4px}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(2.1);opacity:0}}
+.vbar{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:14px;padding:14px 20px;color:#d6d3cb;font-size:12px}
+.vbar i{flex:1;height:2px;background:#4a4a46;border-radius:2px;position:relative;overflow:hidden}
+.vbar i::after{content:"";position:absolute;inset:0;width:30%;background:var(--gold);animation:scan 3.2s ease-in-out infinite}
+@keyframes scan{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+.qt{flex:1 1 380px;display:flex;flex-direction:column;gap:24px}
+.qt p.lead{margin:0;font-size:17px;line-height:1.65;color:var(--muted);max-width:480px}
+.hl{display:flex;flex-wrap:wrap;gap:10px}
+.hl span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:#fff;color:#333}
+.hl svg{color:var(--accent)}
+
+/* ===== Cómo ingresar ===== */
+.jr{background:var(--ink);color:#fff;border-radius:clamp(24px,4vw,48px);margin:0 clamp(8px,1.6vw,22px);padding:clamp(72px,10vw,128px) 0;position:relative;overflow:hidden}
+.jr::before{content:"";position:absolute;left:50%;top:-30%;width:900px;height:900px;margin-left:-450px;background:radial-gradient(closest-side,rgba(233,185,73,.10),transparent);pointer-events:none}
+.jr .h2{color:#8b8579}.jr .h2 .dk{color:#fff}
+.jr .eb{color:#b9b6ae}
+.js .jr .eb{color:#b9b6ae}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:clamp(40px,6vw,72px)}
+.jl{position:absolute;left:28px;right:28px;top:28px;height:1px;background:#2f2f2c}
+.jl i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#fff3cf);box-shadow:0 0 12px rgba(233,185,73,.6);transition:width 2.4s .3s cubic-bezier(.5,0,.2,1)}
+.steps.in .jl i{width:100%}
+.sp{position:relative;display:flex;flex-direction:column;gap:14px}
+.sn{width:56px;height:56px;border-radius:50%;background:var(--ink);border:1px solid #3a3a37;display:grid;place-items:center;font:600 20px var(--serif);color:#b9b6ae;transition:border-color .6s,color .6s,box-shadow .6s,background .6s;transition-delay:calc(var(--k)*600ms + 300ms)}
+.steps.in .sn{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 0 6px rgba(233,185,73,.08),0 0 22px rgba(233,185,73,.25)}
+.sp h3{font:500 22px/1.2 var(--tight);letter-spacing:-.01em;margin-top:8px}
+.sp p{margin:0;color:#a8a49b;line-height:1.6;font-size:15px;max-width:30ch}
+.jcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(36px,5vw,56px)}
+
+/* ===== Voces ===== */
+.vh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(32px,5vw,52px)}
+.vh small{font-size:14px;color:var(--muted)}
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.vc{position:relative;height:100%;background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;min-height:290px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;transition:transform .45s var(--ease),box-shadow .45s,border-color .3s}
+.vc:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(60,40,10,.1);border-color:#d5c4a8}
+.vc::before{content:"\201C";position:absolute;right:26px;top:6px;font:700 110px/1 var(--serif);color:var(--sand)}
+.vc p{position:relative;margin:0;font-size:20px;line-height:1.45;letter-spacing:-.01em}
+.vp{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.4}
+.vp b{font-weight:500}
+.vp small{color:var(--soft);display:block;font-size:14px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font:600 20px var(--serif);color:var(--accent);flex:none}
+
+/* ===== FAQ ===== */
+.fw{display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);justify-content:space-between;align-items:flex-start}
+.fl{flex:1 1 540px;display:flex;flex-direction:column;gap:40px}
+.fq{display:flex;flex-direction:column;border-bottom:1px solid #dfd2c0}
+.fi{border-top:1px solid #dfd2c0}
+.fb{width:100%;display:flex;align-items:center;gap:22px;background:none;border:0;padding:24px 0;cursor:pointer;text-align:left;font:400 clamp(19px,2.2vw,22px)/1.25 var(--tight);letter-spacing:-.02em;transition:padding-left .4s var(--ease)}
+.fb:hover{padding-left:8px}
+.fn{flex:none;width:28px;font-size:13px;letter-spacing:.18em;color:var(--soft)}
+.fqq{flex:1}
+.pm{position:relative;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #cbbba2;transition:background .35s,border-color .35s,transform .45s var(--ease)}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;margin:-.75px 0 0 -6px;background:currentColor;transition:transform .45s var(--ease)}
+.pm::after{transform:rotate(90deg)}
+.fi.open .pm{background:#111;border-color:#111;color:#fff;transform:rotate(180deg)}
+.fi.open .pm::after{transform:rotate(0)}
+.fa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.fi.open .fa{grid-template-rows:1fr}
+.fa>div{overflow:hidden}
+.fa p{margin:0 0 26px 50px;font-size:16px;line-height:1.65;color:var(--muted);max-width:560px}
+.fc{flex:0 1 420px;position:sticky;top:96px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:20px}
+.fim{aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--sand)}
+.fim img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.fc:hover .fim img{transform:scale(1.06)}
+.fc h3{font-size:clamp(28px,3vw,34px);line-height:1.05}
+.fc p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+
+/* ===== Agremiados + footer ===== */
+.ag{background:var(--brown);color:#F4F3F0;border-radius:36px 36px 0 0;padding:clamp(72px,10vw,112px) 0 48px;margin-top:clamp(40px,6vw,72px);position:relative;overflow:hidden}
+.ag::before{content:"";position:absolute;right:-120px;top:-160px;width:620px;height:620px;border-radius:50%;background:radial-gradient(closest-side,rgba(233,185,73,.16),transparent);pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-80px,60px)}}
+.ag .wrap{position:relative;display:flex;flex-direction:column;gap:clamp(48px,7vw,72px)}
+.agt{display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between;align-items:flex-end}
+.agt h2{flex:1 1 480px;font-size:clamp(52px,10.5vw,124px);line-height:.95;color:#BFAF9B}
+.agt h2 .dk{color:#F4F3F0}
+.agr{flex:1 1 340px;max-width:440px;display:flex;flex-direction:column;gap:18px}
+.agr p{margin:0;line-height:1.6;color:#c9c5bb}
+.agr .pill{width:100%;height:56px}
+.ct{display:flex;flex-wrap:wrap;gap:36px 48px;border-top:1px solid #7A6B5E;padding-top:40px;font-size:14px;line-height:1.9;color:#b6b1a6}
+.ct>div{flex:1 1 200px}
+.ct b{font-weight:400;color:#F4F3F0}
+.ct a{transition:color .25s}
+.ct a:hover{color:var(--gold2)}
+.fm{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.wmk{font:600 clamp(44px,13vw,170px)/.9 var(--serif);letter-spacing:clamp(2px,.6vw,8px);color:#F4F3F0;white-space:nowrap}
+.fm small{font-size:13px;color:#b6b1a6}
+
+/* ===== Extras fijos ===== */
+.prog{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),#fff3cf);z-index:100;pointer-events:none}
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;flex-direction:column;gap:12px;align-items:center}
+.fab a,.fab button{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .35s var(--ease),opacity .35s}
+.fab a{background:#111;color:#fff;animation:igp 3s ease-in-out infinite}
+.fab a:hover{transform:scale(1.1) rotate(-6deg)}
+.fab button{background:#F4F3F0;color:#111;width:46px;height:46px;opacity:0;transform:translateY(16px);pointer-events:none}
+.fab button.on{opacity:1;transform:none;pointer-events:auto}
+@keyframes igp{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.28),0 0 0 0 rgba(17,17,17,.35)}50%{box-shadow:0 10px 30px rgba(0,0,0,.28),0 0 0 12px rgba(17,17,17,0)}}
+
+/* ===== Responsive ===== */
+@media(max-width:980px){
+.nav,.hd-cta{display:none}
+.burger{display:block}
+.hch{grid-template-columns:repeat(2,1fr)}
+.pgrid{grid-template-columns:1fr;padding:16px}
+.pv{order:-1;min-height:360px}
+.pt{padding:0 6px}
+.steps{grid-template-columns:1fr;gap:34px}
+.jl{left:27px;right:auto;top:28px;bottom:28px;width:1px;height:auto}
+.jl i{width:100%;height:0;transition:height 2.4s .3s cubic-bezier(.5,0,.2,1)}
+.steps.in .jl i{width:100%;height:100%}
+.sp{flex-direction:row;flex-wrap:wrap;gap:0 22px;align-items:flex-start}
+.sp .tx{flex:1 1 0;min-width:0}
+.sp h3{margin-top:4px}
+.sg{grid-template-columns:repeat(2,1fr);row-gap:28px}
+.st:nth-child(3){border-left:0;padding-left:0}
+.fc{position:relative;top:0;flex-basis:100%}
 }
-@media(prefers-reduced-motion:reduce){.sd svg{animation:none}}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.mq{display:flex;width:max-content;gap:16px;animation:mq 35s linear infinite}
-h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:-.01em}
+@media(max-width:560px){
+.hch{gap:10px}
+.hc{padding:13px 14px;font-size:14px}
+.pill{height:50px;padding:0 24px}
+.hbtns .pill{flex:1 1 100%}
+.fa p{margin-left:0}
+.fb{gap:14px}
+.fn{width:22px}
+.vc{padding:26px}
+.pb .ic{width:40px;height:40px}
+.pb .dp{margin-left:0}
+}
+@media(max-width:760px){.hero{border-radius:0 0 28px 28px}}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+.js [data-r],.js .wi,.js .lt,.js .hi{opacity:1!important;transform:none!important}
+.mq,.lg-ln::after,.pb[aria-selected=true] .bar,.fab a{animation:none!important}
+.pb[aria-selected=true] .bar{width:100%}
+.steps .jl i{width:100%;height:100%}
+}
 </style>
-</helmet>
-<div style="background:#F7F1E8;color:#111;font-family:Inter,sans-serif;max-width:1440px;margin:0 auto;box-sizing:border-box">
-<div id="intro" style="position:fixed;inset:0;background:#0A0A0A;z-index:50"></div>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div id="intro" aria-hidden="true"></div>
+<div class="prog" aria-hidden="true"></div>
 
-<div id="scene" style="position:relative">
-<section id="inicio" class="hero" style="position:relative;height:740px;background:#0A0A0A;color:#fff;display:flex;flex-direction:column;overflow:hidden">
-<canvas id="net" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
-<header style="position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 32px">
-<nav class="hn" style="display:flex;gap:32px;align-items:center;font-size:15px"><a class="nl" href="#que-es">Qué es</a><a class="nl" href="#cartas">Pilares</a><a class="nl" href="#preguntas">Preguntas</a></nav>
-
-<div class="hr2" style="display:flex;justify-content:flex-end;gap:32px;align-items:center;font-size:15px"><a class="nl" href="#contacto">Contacto</a><a class="nl" href="miembros.html">Portal agremiados</a></div>
+<header class="hd" id="hd">
+<a class="brand" href="#inicio" aria-label="El Gremio, inicio">EL GREMIO</a>
+<nav class="nav" aria-label="Principal">
+<a href="#que-es">Qué es</a><a href="#pilares">Pilares</a><a href="#ingreso">Cómo ingresar</a><a href="#voces">Voces</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
+</nav>
+<a class="pill p-light sm mag hd-cta" href="miembros.html">Portal agremiados</a>
+<button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
 </header>
-<div class="hctr" style="position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:24px;padding:0 24px 70px">
-<h1 style="margin:0;font-weight:400;line-height:1"><a id="logo" href="#inicio" aria-label="El Gremio" style="position:relative;z-index:60;opacity:0;will-change:transform"><span class="lg-m" aria-hidden="true"><span class="lg-w"><svg class="lg-e" viewBox="0 0 189.75 228.75" style="width:0.594em;height:0.716em" fill="#fbfaf7"><path fill-rule="evenodd" d="M11.5 228.6C3.2 228.5 0.6 228.4 0.5 228.2C0.0 227.5 0.2 223.3 0.7 223.0C1.0 222.7 3.9 222.6 16.2 222.5L31.4 222.4L31.7 221.8C31.9 221.2 32.3 26.4 32.0 9.9C32.0 5.5 33.9 6.0 15.9 6.0C7.3 6.0 0.7 5.9 0.5 5.8C0.1 5.5 0.1 1.2 0.5 0.4C0.9 -0.3 185.3 -0.3 185.7 0.5C186.2 1.2 186.1 63.3 185.7 63.5C185.1 63.9 181.6 63.8 181.3 63.4C181.0 63.1 180.7 61.7 180.1 58.4C179.6 55.0 179.0 52.5 178.1 49.4C177.6 47.7 177.1 46.1 177.1 45.8C177.0 45.4 176.8 44.9 176.6 44.6C176.4 44.4 176.3 44.0 176.2 43.8C176.2 42.8 171.1 31.9 169.7 30.0C165.0 23.2 160.5 18.9 153.6 14.6C150.9 12.9 146.2 10.7 143.5 10.0C143.0 9.8 142.0 9.5 141.2 9.3C137.0 7.8 129.2 6.6 122.0 6.3C116.8 6.0 73.5 5.9 71.6 6.2C70.8 6.3 70.4 6.5 70.2 6.8C70.0 7.2 69.9 21.0 69.8 51.0C69.7 92.4 69.8 102.5 70.3 103.3C70.6 103.8 97.3 103.7 100.7 103.1C110.2 101.5 117.8 97.1 121.9 91.0C122.3 90.4 123.1 89.2 123.7 88.4C125.2 86.3 126.5 83.5 127.0 81.1C127.1 80.6 127.4 79.3 127.6 78.4C128.0 76.6 128.2 75.9 128.9 72.1C129.4 69.5 129.5 69.5 131.5 69.5C134.3 69.5 134.0 65.0 134.0 107.9L134.0 145.5L133.4 145.7C132.7 145.9 129.7 145.8 129.3 145.5C129.2 145.3 129.0 144.8 128.9 144.2C128.6 141.8 128.0 138.8 127.8 138.3C127.7 138.1 127.4 137.1 127.3 136.1C126.8 133.3 125.4 129.5 123.3 125.9C121.5 122.7 117.3 117.9 115.2 116.6C114.6 116.2 113.9 115.7 113.6 115.5C112.9 114.9 109.0 112.9 106.6 112.0C101.5 110.0 98.6 109.8 82.8 109.7C71.3 109.7 70.4 109.8 70.1 110.2C69.8 110.5 69.8 121.5 69.8 165.9C69.8 221.1 69.8 221.3 70.3 221.8C70.8 222.3 70.9 222.3 96.9 222.1C111.3 222.0 124.8 221.9 126.8 221.7C131.8 221.4 137.9 220.4 141.2 219.4C141.9 219.2 142.8 219.0 143.2 218.9C145.8 218.4 153.7 214.9 155.2 213.6C155.5 213.5 156.3 213.0 157.1 212.5C157.9 212.1 158.9 211.5 159.2 211.2C161.1 209.8 165.0 206.6 166.1 205.7C167.3 204.6 171.2 200.0 171.2 199.7C171.2 199.6 171.9 198.6 172.6 197.4C175.7 192.7 179.2 184.9 180.4 180.2C180.6 179.4 181.0 177.8 181.3 176.8C181.5 175.7 182.0 173.9 182.3 172.8C182.8 170.3 184.2 160.6 184.2 159.1C184.3 157.7 184.5 157.5 186.9 157.5C189.9 157.5 189.8 157.2 189.6 164.4C189.6 167.7 189.4 178.7 189.3 188.9C188.9 216.2 188.5 228.0 188.1 228.4C187.7 228.7 49.5 228.8 11.5 228.6Z"/></svg></span><span class="lg-ln"></span><span class="lg-w lg-wr"><svg class="lg-g" viewBox="0 0 217.25 235.75" style="width:0.680em;height:0.738em" fill="#fbfaf7"><path fill-rule="evenodd" d="M101.1 235.5C97.3 235.2 92.9 234.6 89.2 233.9C87.7 233.5 85.5 233.1 84.5 233.0C83.5 232.9 82.1 232.6 81.5 232.4C80.9 232.2 79.4 231.7 78.1 231.4C75.2 230.5 70.7 228.8 67.9 227.5C67.3 227.2 66.0 226.6 65.0 226.2C60.9 224.3 59.5 223.6 57.4 222.3C53.9 220.3 47.7 216.1 44.9 213.9C43.5 212.8 41.5 211.2 40.5 210.4C36.5 207.2 27.7 197.9 24.6 193.5C23.8 192.4 20.7 187.9 19.5 185.9C18.5 184.5 15.5 179.3 15.5 179.1C15.5 179.1 15.1 178.4 14.7 177.7C13.4 175.7 9.0 166.0 8.4 163.9C8.4 163.6 8.1 162.8 7.8 162.0C7.0 160.1 4.8 153.4 4.5 152.1C4.4 151.6 3.7 148.9 3.0 146.1C2.1 142.3 1.7 140.2 1.4 137.1C1.2 134.9 0.9 132.6 0.8 131.9C-0.2 126.9 -0.1 109.7 0.9 102.9C1.1 101.5 1.3 99.2 1.5 97.8C1.6 96.3 2.0 94.2 2.3 93.0C2.6 91.8 3.0 90.1 3.2 89.2C4.1 85.0 4.8 82.0 5.1 81.2C5.3 80.8 5.6 79.8 5.9 79.0C6.1 78.2 6.6 76.9 6.9 76.0C7.2 75.1 7.8 73.8 8.0 73.0C8.5 71.7 9.0 70.6 11.1 65.9C12.2 63.5 15.6 57.0 16.7 55.2C17.2 54.5 17.8 53.5 18.1 53.0C18.7 52.1 21.5 47.9 22.8 45.9C25.2 42.4 30.9 35.4 32.5 33.8C32.9 33.5 33.9 32.5 34.9 31.6C39.8 26.8 41.1 25.7 43.9 23.5C45.5 22.2 47.8 20.4 49.0 19.6C50.2 18.8 51.4 18.0 51.6 17.7C53.8 15.9 64.1 10.3 66.0 9.9C66.5 9.8 67.0 9.6 67.2 9.4C67.6 9.1 72.3 7.0 72.6 7.0C72.7 7.0 73.2 6.8 73.6 6.6C74.5 6.2 77.2 5.3 79.9 4.5C80.8 4.3 82.2 3.8 82.9 3.6C84.3 3.2 85.2 3.0 91.1 1.8C101.8 -0.4 115.7 -0.4 127.8 1.9C128.9 2.1 130.4 2.4 131.1 2.6C131.8 2.8 132.9 3.1 133.5 3.2C137.7 4.3 140.7 5.3 143.4 6.5C144.0 6.8 144.5 7.0 144.6 7.0C144.8 7.0 148.9 8.9 150.0 9.5C150.5 9.7 151.2 10.0 151.5 10.1C152.4 10.3 157.0 12.9 159.5 14.6C162.5 16.7 162.9 17.0 165.1 18.7C167.4 20.5 167.7 20.6 169.6 19.2C170.3 18.6 172.2 17.2 173.7 16.2C175.2 15.1 177.2 13.6 178.2 12.8C179.2 12.0 180.8 10.7 181.8 9.9C183.7 8.5 186.6 5.6 187.4 4.4C188.1 3.3 188.9 3.1 191.1 3.2L193.1 3.4L193.2 38.0C193.2 63.3 193.2 72.7 193.0 72.9C192.6 73.4 189.1 73.4 188.8 72.9C188.6 72.6 188.2 71.2 187.6 68.8C187.2 66.9 186.6 65.0 185.6 61.8C185.1 60.3 184.6 58.7 184.5 58.1C184.3 57.6 184.1 57.0 184.0 56.9C183.9 56.7 183.7 56.3 183.6 56.0C183.2 54.6 180.1 48.3 178.5 45.5C177.5 43.8 176.6 42.2 176.5 41.9C176.4 41.6 175.7 40.5 175.1 39.6C170.0 32.4 162.5 25.0 155.9 20.6C148.0 15.3 136.4 10.4 130.2 9.9C129.2 9.8 127.7 9.5 126.8 9.3C124.3 8.7 108.4 8.7 106.0 9.3C105.1 9.5 103.4 9.8 102.2 10.0C98.1 10.6 92.4 12.6 87.4 15.4C86.4 15.9 85.2 16.6 84.6 16.8C84.1 17.1 83.6 17.4 83.5 17.5C83.4 17.6 82.5 18.2 81.4 19.0C76.4 22.3 69.4 28.8 67.6 31.6C67.2 32.2 66.7 32.8 66.5 32.9C66.2 33.1 65.5 34.0 64.9 34.9C64.2 35.9 63.2 37.3 62.6 38.2C61.3 40.0 58.0 45.7 56.7 48.6C53.6 55.0 52.7 57.0 52.5 57.6C52.4 58.0 51.9 59.3 51.5 60.5C51.1 61.7 50.6 63.0 50.5 63.5C50.4 64.0 50.2 64.7 50.1 65.0C49.1 67.3 46.1 78.1 45.7 80.9C45.4 83.3 44.8 87.1 44.2 90.5C41.6 105.9 41.6 132.6 44.2 148.2C44.5 149.8 44.9 152.4 45.1 154.0C46.2 161.4 47.0 165.1 48.6 170.6C48.8 171.3 49.2 172.6 49.5 173.5C50.4 176.8 51.0 178.4 52.0 181.2C52.6 182.8 53.2 184.6 53.4 185.1C53.8 186.0 56.5 192.0 57.0 192.8C57.1 193.0 57.8 194.2 58.5 195.6C60.2 198.9 63.8 204.2 66.5 207.5C67.5 208.7 73.4 214.7 74.9 216.0C76.4 217.3 82.6 221.4 84.6 222.3C88.4 224.2 90.3 225.0 90.7 225.0C90.9 225.0 91.3 225.1 91.6 225.3C92.5 225.8 97.4 227.1 101.2 227.8C103.5 228.2 118.2 228.2 119.8 227.8C120.4 227.6 121.9 227.3 123.1 227.0C126.8 226.2 133.1 224.0 135.0 222.8C135.2 222.6 135.8 222.3 136.2 222.0C138.9 220.7 142.2 218.4 144.1 216.7C149.1 212.2 153.8 206.8 154.5 204.8C154.7 204.5 155.6 202.6 156.6 200.7C157.7 198.8 159.0 196.3 159.6 195.0L160.6 192.6L160.7 168.4L160.7 144.2L160.2 143.9C159.7 143.6 156.3 143.5 143.9 143.4C132.3 143.3 128.1 143.2 127.9 143.0C127.6 142.8 127.5 142.1 127.5 140.4C127.5 138.2 127.5 138.0 128.0 137.7C128.8 137.3 216.4 137.4 216.9 137.8C217.4 138.2 217.4 142.3 216.9 142.8C216.6 143.1 214.9 143.2 208.0 143.3C199.5 143.5 199.4 143.5 198.9 144.0C198.5 144.5 198.5 145.8 198.5 165.8L198.5 187.0L197.5 188.1C196.6 189.1 195.6 190.2 191.4 195.3C187.2 200.2 181.8 205.8 178.5 208.5C177.8 209.1 176.3 210.4 175.3 211.3C174.2 212.2 172.9 213.2 172.4 213.6C171.8 214.0 171.3 214.5 171.1 214.6C170.6 215.0 165.0 218.9 164.1 219.5C159.8 222.2 150.5 226.8 145.1 228.9C143.5 229.5 141.8 230.2 141.4 230.4C141.1 230.6 139.7 231.0 138.3 231.4C137.0 231.7 135.4 232.2 134.8 232.4C134.1 232.6 132.7 232.8 131.6 233.0C130.5 233.2 129.1 233.5 128.4 233.7C127.0 234.0 125.4 234.3 121.0 234.9C119.4 235.1 117.3 235.4 116.3 235.5C114.2 235.8 105.6 235.8 101.1 235.5Z"/></svg></span></span><span class="lg-t" aria-hidden="true">EL GREMIO</span></a></h1>
-<p style="margin:0;font-size:18px;line-height:1.55;color:#d6d3cb;max-width:420px">Educación empresarial, creación de empresa, networking y labor social en una sola comunidad.</p>
-
-</div>
-<a href="#cartas" class="sd" aria-label="Bajar" style="position:absolute;left:32px;bottom:30px;z-index:2;display:flex;align-items:center;gap:16px;font-size:12px;letter-spacing:3px;color:#cfc8bb"><span style="width:44px;height:44px;border:1px solid #6a6a66;transform:rotate(45deg);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(-45deg)" aria-hidden="true"><path d="M12 5v14 M6 13l6 6 6-6"></path></svg></span>SCROLL</a>
-
-</section>
-
-
-
-<section id="cartas" style="position:relative;border-top:1px solid #E5DACA">
-<div style="overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:8px;padding:72px 0 56px;box-sizing:border-box">
-<h2 style="margin:0;font-size:48px;line-height:1;text-align:center;color:#A8998A"><span style="color:#111">Entra a cada</span> pilar</h2>
-<p style="margin:0;font-size:13px;letter-spacing:3px;color:#8a8a85">SIGUE BAJANDO</p>
-<div id="stage" style="{{stageStyle}}">
-</div>
-</div>
-</section>
-<sc-if value="{{deck}}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:0;top:0;width:100%;height:0;z-index:5;pointer-events:none">
-<sc-for list="{{items}}" as="item" hint-placeholder-count="4"><a id="{{item.anchor}}" class="card" href="#{{item.anchor}}" style="{{item.deckStyle}}">
-<div style="position:relative;overflow:hidden;border-radius:20px;height:220px;background:{{item.tone}}">
-<div style="position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px;font-size:11px;letter-spacing:3px;color:#8a8a85">[FOTO · {{item.title}}]</div>
-<div class="im" role="img" aria-label="{{item.title}}" style="{{item.photoStyle}}"></div>
-<span class="vp" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:999px;padding:11px 20px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.12)">Ver pilar</span></div>
-<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 6px 4px"><span style="font-family:'Inter Tight',sans-serif;font-size:22px;letter-spacing:-.02em;line-height:1.1">{{item.title}}</span><span style="font-size:13px;color:#8a8a85">{{item.num}}</span></div>
-</a></sc-for>
-</div></sc-if>
+<div class="mnav" id="mnav">
+<a style="--i:0" href="#que-es">Qué es</a><a style="--i:1" href="#pilares">Pilares</a><a style="--i:2" href="#ingreso">Cómo ingresar</a><a style="--i:3" href="#voces">Voces</a><a style="--i:4" href="#preguntas">Preguntas</a><a style="--i:5" href="#contacto">Contacto</a>
+<a style="--i:6" class="pill p-gold" href="miembros.html">Portal agremiados</a>
 </div>
 
-<section id="que-es" style="padding:96px 48px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
-<div id="video" style="flex:1.2 1 520px;position:relative;aspect-ratio:16/10;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url(img/empresa.jpg) center/cover;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.14)">
-<span style="position:absolute;left:20px;top:16px;font-size:11px;letter-spacing:3px;color:#8a8a85">VIDEO PRÓXIMAMENTE</span>
-<button aria-label="Reproducir video" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button>
-<div style="position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:14px 20px;color:#d6d3cb;font-size:12px"><span>0:00 / 1:00</span><span style="flex:1;height:2px;background:#4a4a46;border-radius:2px"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d6d3cb" stroke-width="1.8" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d6d3cb" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></div>
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section id="inicio" class="hero">
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+<div class="hctr">
+<h1 style="font-weight:400;line-height:1"><a id="logo" href="#inicio" aria-label="El Gremio"><span class="lg-m" aria-hidden="true"><span class="lg-w"><svg class="lg-e" viewBox="0 0 189.75 228.75" style="width:0.594em;height:0.716em" fill="#fbfaf7"><path fill-rule="evenodd" d="M11.5 228.6C3.2 228.5 0.6 228.4 0.5 228.2C0.0 227.5 0.2 223.3 0.7 223.0C1.0 222.7 3.9 222.6 16.2 222.5L31.4 222.4L31.7 221.8C31.9 221.2 32.3 26.4 32.0 9.9C32.0 5.5 33.9 6.0 15.9 6.0C7.3 6.0 0.7 5.9 0.5 5.8C0.1 5.5 0.1 1.2 0.5 0.4C0.9 -0.3 185.3 -0.3 185.7 0.5C186.2 1.2 186.1 63.3 185.7 63.5C185.1 63.9 181.6 63.8 181.3 63.4C181.0 63.1 180.7 61.7 180.1 58.4C179.6 55.0 179.0 52.5 178.1 49.4C177.6 47.7 177.1 46.1 177.1 45.8C177.0 45.4 176.8 44.9 176.6 44.6C176.4 44.4 176.3 44.0 176.2 43.8C176.2 42.8 171.1 31.9 169.7 30.0C165.0 23.2 160.5 18.9 153.6 14.6C150.9 12.9 146.2 10.7 143.5 10.0C143.0 9.8 142.0 9.5 141.2 9.3C137.0 7.8 129.2 6.6 122.0 6.3C116.8 6.0 73.5 5.9 71.6 6.2C70.8 6.3 70.4 6.5 70.2 6.8C70.0 7.2 69.9 21.0 69.8 51.0C69.7 92.4 69.8 102.5 70.3 103.3C70.6 103.8 97.3 103.7 100.7 103.1C110.2 101.5 117.8 97.1 121.9 91.0C122.3 90.4 123.1 89.2 123.7 88.4C125.2 86.3 126.5 83.5 127.0 81.1C127.1 80.6 127.4 79.3 127.6 78.4C128.0 76.6 128.2 75.9 128.9 72.1C129.4 69.5 129.5 69.5 131.5 69.5C134.3 69.5 134.0 65.0 134.0 107.9L134.0 145.5L133.4 145.7C132.7 145.9 129.7 145.8 129.3 145.5C129.2 145.3 129.0 144.8 128.9 144.2C128.6 141.8 128.0 138.8 127.8 138.3C127.7 138.1 127.4 137.1 127.3 136.1C126.8 133.3 125.4 129.5 123.3 125.9C121.5 122.7 117.3 117.9 115.2 116.6C114.6 116.2 113.9 115.7 113.6 115.5C112.9 114.9 109.0 112.9 106.6 112.0C101.5 110.0 98.6 109.8 82.8 109.7C71.3 109.7 70.4 109.8 70.1 110.2C69.8 110.5 69.8 121.5 69.8 165.9C69.8 221.1 69.8 221.3 70.3 221.8C70.8 222.3 70.9 222.3 96.9 222.1C111.3 222.0 124.8 221.9 126.8 221.7C131.8 221.4 137.9 220.4 141.2 219.4C141.9 219.2 142.8 219.0 143.2 218.9C145.8 218.4 153.7 214.9 155.2 213.6C155.5 213.5 156.3 213.0 157.1 212.5C157.9 212.1 158.9 211.5 159.2 211.2C161.1 209.8 165.0 206.6 166.1 205.7C167.3 204.6 171.2 200.0 171.2 199.7C171.2 199.6 171.9 198.6 172.6 197.4C175.7 192.7 179.2 184.9 180.4 180.2C180.6 179.4 181.0 177.8 181.3 176.8C181.5 175.7 182.0 173.9 182.3 172.8C182.8 170.3 184.2 160.6 184.2 159.1C184.3 157.7 184.5 157.5 186.9 157.5C189.9 157.5 189.8 157.2 189.6 164.4C189.6 167.7 189.4 178.7 189.3 188.9C188.9 216.2 188.5 228.0 188.1 228.4C187.7 228.7 49.5 228.8 11.5 228.6Z"/></svg></span><span class="lg-ln"></span><span class="lg-w lg-wr"><svg class="lg-g" viewBox="0 0 217.25 235.75" style="width:0.680em;height:0.738em" fill="#fbfaf7"><path fill-rule="evenodd" d="M101.1 235.5C97.3 235.2 92.9 234.6 89.2 233.9C87.7 233.5 85.5 233.1 84.5 233.0C83.5 232.9 82.1 232.6 81.5 232.4C80.9 232.2 79.4 231.7 78.1 231.4C75.2 230.5 70.7 228.8 67.9 227.5C67.3 227.2 66.0 226.6 65.0 226.2C60.9 224.3 59.5 223.6 57.4 222.3C53.9 220.3 47.7 216.1 44.9 213.9C43.5 212.8 41.5 211.2 40.5 210.4C36.5 207.2 27.7 197.9 24.6 193.5C23.8 192.4 20.7 187.9 19.5 185.9C18.5 184.5 15.5 179.3 15.5 179.1C15.5 179.1 15.1 178.4 14.7 177.7C13.4 175.7 9.0 166.0 8.4 163.9C8.4 163.6 8.1 162.8 7.8 162.0C7.0 160.1 4.8 153.4 4.5 152.1C4.4 151.6 3.7 148.9 3.0 146.1C2.1 142.3 1.7 140.2 1.4 137.1C1.2 134.9 0.9 132.6 0.8 131.9C-0.2 126.9 -0.1 109.7 0.9 102.9C1.1 101.5 1.3 99.2 1.5 97.8C1.6 96.3 2.0 94.2 2.3 93.0C2.6 91.8 3.0 90.1 3.2 89.2C4.1 85.0 4.8 82.0 5.1 81.2C5.3 80.8 5.6 79.8 5.9 79.0C6.1 78.2 6.6 76.9 6.9 76.0C7.2 75.1 7.8 73.8 8.0 73.0C8.5 71.7 9.0 70.6 11.1 65.9C12.2 63.5 15.6 57.0 16.7 55.2C17.2 54.5 17.8 53.5 18.1 53.0C18.7 52.1 21.5 47.9 22.8 45.9C25.2 42.4 30.9 35.4 32.5 33.8C32.9 33.5 33.9 32.5 34.9 31.6C39.8 26.8 41.1 25.7 43.9 23.5C45.5 22.2 47.8 20.4 49.0 19.6C50.2 18.8 51.4 18.0 51.6 17.7C53.8 15.9 64.1 10.3 66.0 9.9C66.5 9.8 67.0 9.6 67.2 9.4C67.6 9.1 72.3 7.0 72.6 7.0C72.7 7.0 73.2 6.8 73.6 6.6C74.5 6.2 77.2 5.3 79.9 4.5C80.8 4.3 82.2 3.8 82.9 3.6C84.3 3.2 85.2 3.0 91.1 1.8C101.8 -0.4 115.7 -0.4 127.8 1.9C128.9 2.1 130.4 2.4 131.1 2.6C131.8 2.8 132.9 3.1 133.5 3.2C137.7 4.3 140.7 5.3 143.4 6.5C144.0 6.8 144.5 7.0 144.6 7.0C144.8 7.0 148.9 8.9 150.0 9.5C150.5 9.7 151.2 10.0 151.5 10.1C152.4 10.3 157.0 12.9 159.5 14.6C162.5 16.7 162.9 17.0 165.1 18.7C167.4 20.5 167.7 20.6 169.6 19.2C170.3 18.6 172.2 17.2 173.7 16.2C175.2 15.1 177.2 13.6 178.2 12.8C179.2 12.0 180.8 10.7 181.8 9.9C183.7 8.5 186.6 5.6 187.4 4.4C188.1 3.3 188.9 3.1 191.1 3.2L193.1 3.4L193.2 38.0C193.2 63.3 193.2 72.7 193.0 72.9C192.6 73.4 189.1 73.4 188.8 72.9C188.6 72.6 188.2 71.2 187.6 68.8C187.2 66.9 186.6 65.0 185.6 61.8C185.1 60.3 184.6 58.7 184.5 58.1C184.3 57.6 184.1 57.0 184.0 56.9C183.9 56.7 183.7 56.3 183.6 56.0C183.2 54.6 180.1 48.3 178.5 45.5C177.5 43.8 176.6 42.2 176.5 41.9C176.4 41.6 175.7 40.5 175.1 39.6C170.0 32.4 162.5 25.0 155.9 20.6C148.0 15.3 136.4 10.4 130.2 9.9C129.2 9.8 127.7 9.5 126.8 9.3C124.3 8.7 108.4 8.7 106.0 9.3C105.1 9.5 103.4 9.8 102.2 10.0C98.1 10.6 92.4 12.6 87.4 15.4C86.4 15.9 85.2 16.6 84.6 16.8C84.1 17.1 83.6 17.4 83.5 17.5C83.4 17.6 82.5 18.2 81.4 19.0C76.4 22.3 69.4 28.8 67.6 31.6C67.2 32.2 66.7 32.8 66.5 32.9C66.2 33.1 65.5 34.0 64.9 34.9C64.2 35.9 63.2 37.3 62.6 38.2C61.3 40.0 58.0 45.7 56.7 48.6C53.6 55.0 52.7 57.0 52.5 57.6C52.4 58.0 51.9 59.3 51.5 60.5C51.1 61.7 50.6 63.0 50.5 63.5C50.4 64.0 50.2 64.7 50.1 65.0C49.1 67.3 46.1 78.1 45.7 80.9C45.4 83.3 44.8 87.1 44.2 90.5C41.6 105.9 41.6 132.6 44.2 148.2C44.5 149.8 44.9 152.4 45.1 154.0C46.2 161.4 47.0 165.1 48.6 170.6C48.8 171.3 49.2 172.6 49.5 173.5C50.4 176.8 51.0 178.4 52.0 181.2C52.6 182.8 53.2 184.6 53.4 185.1C53.8 186.0 56.5 192.0 57.0 192.8C57.1 193.0 57.8 194.2 58.5 195.6C60.2 198.9 63.8 204.2 66.5 207.5C67.5 208.7 73.4 214.7 74.9 216.0C76.4 217.3 82.6 221.4 84.6 222.3C88.4 224.2 90.3 225.0 90.7 225.0C90.9 225.0 91.3 225.1 91.6 225.3C92.5 225.8 97.4 227.1 101.2 227.8C103.5 228.2 118.2 228.2 119.8 227.8C120.4 227.6 121.9 227.3 123.1 227.0C126.8 226.2 133.1 224.0 135.0 222.8C135.2 222.6 135.8 222.3 136.2 222.0C138.9 220.7 142.2 218.4 144.1 216.7C149.1 212.2 153.8 206.8 154.5 204.8C154.7 204.5 155.6 202.6 156.6 200.7C157.7 198.8 159.0 196.3 159.6 195.0L160.6 192.6L160.7 168.4L160.7 144.2L160.2 143.9C159.7 143.6 156.3 143.5 143.9 143.4C132.3 143.3 128.1 143.2 127.9 143.0C127.6 142.8 127.5 142.1 127.5 140.4C127.5 138.2 127.5 138.0 128.0 137.7C128.8 137.3 216.4 137.4 216.9 137.8C217.4 138.2 217.4 142.3 216.9 142.8C216.6 143.1 214.9 143.2 208.0 143.3C199.5 143.5 199.4 143.5 198.9 144.0C198.5 144.5 198.5 145.8 198.5 165.8L198.5 187.0L197.5 188.1C196.6 189.1 195.6 190.2 191.4 195.3C187.2 200.2 181.8 205.8 178.5 208.5C177.8 209.1 176.3 210.4 175.3 211.3C174.2 212.2 172.9 213.2 172.4 213.6C171.8 214.0 171.3 214.5 171.1 214.6C170.6 215.0 165.0 218.9 164.1 219.5C159.8 222.2 150.5 226.8 145.1 228.9C143.5 229.5 141.8 230.2 141.4 230.4C141.1 230.6 139.7 231.0 138.3 231.4C137.0 231.7 135.4 232.2 134.8 232.4C134.1 232.6 132.7 232.8 131.6 233.0C130.5 233.2 129.1 233.5 128.4 233.7C127.0 234.0 125.4 234.3 121.0 234.9C119.4 235.1 117.3 235.4 116.3 235.5C114.2 235.8 105.6 235.8 101.1 235.5Z"/></svg></span></span><span class="lg-t" aria-hidden="true">EL GREMIO</span></a></h1>
+<div class="hsub" id="hsub">
+<p class="tag hi" style="--i:0">Educación empresarial, creación de empresa, networking y labor social en una sola comunidad.</p>
+<div class="hbtns hi" style="--i:1">
+<a class="pill p-gold mag" href="#pilares">Conocer los pilares <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="pill p-ghost mag" href="miembros.html">Ingresar al portal</a>
 </div>
-<div style="flex:1 1 380px;display:flex;flex-direction:column;gap:22px">
-<p style="margin:0;display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:3px;color:#55554f"><span style="width:48px;height:1px;background:#111"></span>CONOCE QUÉ ES EL GREMIO</p>
-<h2 style="margin:0;font-size:56px;line-height:1.02;color:#A8998A"><span style="color:#111">Entiende qué es El Gremio</span> en un minuto.</h2>
-<p style="margin:0;font-size:17px;line-height:1.6;color:#55554f;max-width:460px">Ofrecemos beneficios reales a nuestros agremiados en educación empresarial, creación de empresa, networking y labor social. Míralo en este video.</p>
-<a href="#que-es" style="align-self:flex-start;background:{{accent}};color:#fff;border-radius:999px;padding:14px 26px;font-size:14px">Ver video</a>
+</div>
+</div>
+<div class="hch hi" style="--i:3">
+<a class="hc" href="#pilares" data-go="0"><span>01</span>Educación empresarial</a>
+<a class="hc" href="#pilares" data-go="1"><span>02</span>Creación de empresa</a>
+<a class="hc" href="#pilares" data-go="2"><span>03</span>Networking</a>
+<a class="hc" href="#pilares" data-go="3"><span>04</span>Labor social</a>
 </div>
 </section>
 
-<div style="overflow:hidden;padding:0 0 72px"><p style="margin:0 0 20px;text-align:center;font-size:13px;letter-spacing:3px;color:#8a8a85">LO QUE ENCUENTRAS EN EL GREMIO</p><div class="mq"><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Inducción de 2 meses</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Tertulias</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Seminarios</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Convenciones</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Sistema de puntos</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Portal de agremiados</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Inducción de 2 meses</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Tertulias</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Seminarios</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Convenciones</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Sistema de puntos</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Portal de agremiados</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Inducción de 2 meses</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Tertulias</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Seminarios</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Convenciones</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Sistema de puntos</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Portal de agremiados</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Inducción de 2 meses</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Tertulias</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Seminarios</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Convenciones</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Sistema de puntos</span><span style="flex:0 0 auto;padding:0 32px;height:64px;border:1px solid #E5DACA;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:1px;color:#55554f">Portal de agremiados</span></div></div>
-
-
-
-<section id="pilares" style="padding:96px 48px;border-top:1px solid #E5DACA">
-<h2 style="margin:0 0 48px;font-size:64px;line-height:1;text-align:center;color:#A8998A"><span style="color:#111">Cuatro pilares</span><br>para crecer juntos</h2>
-<sc-if value="{{desk}}" hint-placeholder-val="{{ true }}"><div style="position:relative;background:#EFE4D3;border-radius:22px;height:{{panelH}}px;overflow:hidden">
-<div style="{{graphStyle}}">
-<div style="{{descStyle}}">
-<p style="margin:0;font-size:20px;line-height:1.35;font-weight:500;letter-spacing:-.01em;color:#111">{{desc}}</p>
-<sc-if value="{{showCta}}" hint-placeholder-val="{{ false }}"><a href="#{{ctaHref}}" style="display:inline-block;margin-top:14px;background:{{accent}};color:#fff;border-radius:999px;padding:11px 20px;font-size:14px">Entrar a este pilar →</a></sc-if>
-</div>
-<sc-for list="{{lines}}" as="l" hint-placeholder-count="4"><div style="{{l.style}}"></div></sc-for>
-<sc-for list="{{kidLines}}" as="l" hint-placeholder-count="0"><div style="{{l.style}}"></div></sc-for>
-<div style="{{coreStyle}}">
-<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8 M5 10v10h14V10 M10 20v-6h4v6"></path></svg><span>El Gremio</span></div>
-<sc-for list="{{nodes}}" as="n" hint-placeholder-count="4">
-<button onClick="{{n.pick}}" onMouseEnter="{{n.pick}}" onFocus="{{n.pick}}" style="{{n.nodeStyle}}">
-<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="{{n.iconColor}}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"></path></svg><span style="{{n.labelStyle}}">{{n.title}}</span></button>
-</sc-for>
-<sc-for list="{{kids}}" as="k" hint-placeholder-count="0"><span style="{{k.style}}">{{k.label}}</span></sc-for>
-</div>
-</div>
-</sc-if>
-</section>
-
-
-<section style="padding:96px 48px;border-top:1px solid #E5DACA;display:flex;flex-direction:column;gap:48px">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px"><h2 style="margin:0;font-size:64px;line-height:1;color:#A8998A"><span style="color:#111">Voces</span> de agremiados.</h2><span style="font-size:14px;color:#55554f">Comunidad empresarial · Tuluá, Colombia</span></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px">
-<sc-for list="{{voices}}" as="v" hint-placeholder-count="3">
-<div style="background:#fff;border:1px solid #E5DACA;border-radius:22px;padding:32px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;gap:32px">
-<p style="margin:0;font-size:20px;line-height:1.45;letter-spacing:-.01em">{{v.t}}</p>
-<div style="display:flex;align-items:center;gap:12px"><span style="width:44px;height:44px;border-radius:50%;background:#E8DAC6"></span><span style="font-size:14px;line-height:1.4"><b style="font-weight:500">{{v.n}}</b><br><span style="color:#8a8a85">{{v.r}}</span></span></div>
-</div>
-</sc-for>
-</div>
-</section>
-
-<section id="preguntas" style="padding:96px 48px;border-top:1px solid #E5DACA;display:flex;flex-wrap:wrap;gap:64px;justify-content:space-between;align-items:flex-start">
-<div style="flex:1 1 560px;display:flex;flex-direction:column;gap:40px">
-<h2 style="margin:0;font-size:72px;line-height:1;color:#A8998A"><span style="color:#111">Tus preguntas</span><br>respondidas.</h2>
-<div style="display:flex;flex-direction:column">
-<sc-for list="{{faqs}}" as="q" hint-placeholder-count="4">
-<div style="border-top:1px solid #DFD2C0;padding:24px 0;display:flex;gap:24px">
-<span style="flex:0 0 32px;font-size:13px;letter-spacing:2px;color:#8a8a85;padding-top:8px">{{q.n}}</span>
-<div style="flex:1">
-<button onClick="{{q.toggle}}" aria-expanded="{{q.open}}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:0;cursor:pointer;text-align:left;font-family:'Inter Tight',sans-serif;font-size:22px;letter-spacing:-.02em;color:#111"><span>{{q.q}}</span><span style="font-size:28px;font-weight:400">{{q.sign}}</span></button>
-<sc-if value="{{q.open}}" hint-placeholder-val="{{ false }}"><p style="margin:16px 0 0;font-size:16px;line-height:1.6;color:#55554f;max-width:560px">{{q.a}}</p></sc-if>
+<!-- ================= CIFRAS ================= -->
+<section class="stats" aria-label="El Gremio en cifras">
+<div class="wrap"><div class="sg" data-stagger>
+<div class="st" data-r><b data-count="4">0</b><span>pilares que sostienen la comunidad</span></div>
+<div class="st" data-r><b data-count="2">0</b><span>meses de programa de inducción</span></div>
+<div class="st" data-r><b data-count="3">0</b><span>formatos de encuentro: tertulias, seminarios y convenciones</span></div>
+<div class="st" data-r><b data-count="1">0</b><span>portal exclusivo para agremiados</span></div>
 </div></div>
-</sc-for>
-<div style="border-top:1px solid #DFD2C0"></div>
-</div></div>
-<div style="flex:0 1 420px;position:sticky;top:24px;background:#fff;border:1px solid #E5DACA;border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:20px">
-<div style="aspect-ratio:4/3;border-radius:18px;background:#E8DAC6 url(img/networking.jpg) center/cover"></div>
-<h3 style="margin:0;font-size:32px;line-height:1.05">¿Quieres ser agremiado? Habla con nosotros.</h3>
-<p style="margin:0;font-size:15px;line-height:1.55;color:#55554f">Conoce cómo funciona El Gremio y cómo puedes ser parte.</p>
-<a href="#contacto" style="align-self:flex-start;background:{{accent}};color:#fff;border-radius:999px;padding:14px 24px;font-size:14px">Escribir ahora</a>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="mqw" aria-label="Lo que encuentras en El Gremio" data-r="fade">
+<div class="mq" aria-hidden="true"><span class="mqc">Inducción de 2 meses</span><span class="mqc">Tertulias</span><span class="mqc">Seminarios</span><span class="mqc">Convenciones</span><span class="mqc">Sistema de puntos</span><span class="mqc">Portal de agremiados</span></div>
+<div class="mq r" aria-hidden="true"><span class="mqc">De la idea a la empresa</span><span class="mqc">Asesoría para constituirla</span><span class="mqc">Iniciativas comunitarias</span><span class="mqc">Voluntariado</span><span class="mqc">Networking con aliados</span><span class="mqc">Formación práctica</span></div>
+</div>
+
+<!-- ================= PILARES ================= -->
+<section id="pilares" class="sec" style="border-top:1px solid var(--line)">
+<div class="wrap">
+<div class="ph-h" data-r="fade">
+<p class="eb c">Nuestros pilares</p>
+<h2 class="h2 split"><span class="dk">Cuatro pilares</span><br>para crecer juntos</h2>
+</div>
+<div class="pgrid" id="pgrid" data-r="scale">
+<div class="pt" role="tablist" aria-orientation="vertical" aria-label="Pilares de El Gremio">
+<button class="pb" role="tab" id="tab-educacion" type="button" aria-selected="true" aria-controls="pv" tabindex="0" data-t="Educación empresarial" data-b="Programa de inducción · 2 meses|Seminarios"><i class="bar"></i><span class="r"><span class="n">01</span><span class="t">Educación empresarial</span><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></span></span><span class="d"><span><span class="dp">Formación práctica para quienes dirigen o quieren dirigir un negocio.</span></span></span></button>
+<button class="pb" role="tab" id="tab-empresa" type="button" aria-selected="false" aria-controls="pv" tabindex="-1" data-t="Creación de empresa" data-b="De la idea a la empresa|Asesoría para constituirla"><i class="bar"></i><span class="r"><span class="n">02</span><span class="t">Creación de empresa</span><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4h10v17 M14 9h6v12 M4 21h16 M8 8h2 M8 12h2 M8 16h2"/></svg></span></span><span class="d"><span><span class="dp">Acompañamiento para convertir una idea en una empresa constituida.</span></span></span></button>
+<button class="pb" role="tab" id="tab-networking" type="button" aria-selected="false" aria-controls="pv" tabindex="-1" data-t="Networking" data-b="Tertulias y seminarios|Convenciones"><i class="bar"></i><span class="r"><span class="n">03</span><span class="t">Networking</span><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5z M5 15.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5z M19 15.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5z M12 8.5v3 M7 15.5l3.5-4 M17 15.5l-3.5-4"/></svg></span></span><span class="d"><span><span class="dp">Espacios para conocer, conectar y hacer negocios con otros agremiados.</span></span></span></button>
+<button class="pb" role="tab" id="tab-social" type="button" aria-selected="false" aria-controls="pv" tabindex="-1" data-t="Labor social" data-b="Iniciativas comunitarias|Voluntariado"><i class="bar"></i><span class="r"><span class="n">04</span><span class="t">Labor social</span><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg></span></span><span class="d"><span><span class="dp">Iniciativas con las que el Gremio aporta a la comunidad.</span></span></span></button>
+</div>
+<div class="pv" id="pv" role="tabpanel" aria-live="polite">
+<img src="img/educacion.jpg" alt="Educación empresarial" decoding="async" class="on">
+<img src="img/empresa.jpg" alt="Creación de empresa" loading="lazy" decoding="async">
+<img src="img/networking.jpg" alt="Networking" loading="lazy" decoding="async">
+<img src="img/social.jpg" alt="Labor social" loading="lazy" decoding="async">
+<span class="pvn" id="pvn">01 / 04</span>
+<div class="pvi sw" id="pvi">
+<h3 id="pvt">Educación empresarial</h3>
+<div class="chips" id="pvc"></div>
+<a class="pvl" href="miembros.html">Entrar a la zona de agremiados <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</div>
+</div>
 </div>
 </section>
 
-<section id="agremiados" style="background:#5E5247;color:#F4F3F0;border-radius:32px 32px 0 0;padding:104px 48px 56px;display:flex;flex-direction:column;gap:72px">
-<div style="display:flex;flex-wrap:wrap;gap:64px;justify-content:space-between;align-items:flex-end">
-<h2 style="flex:1 1 520px;margin:0;font-size:120px;line-height:.95;color:#BFAF9B"><span style="color:#F4F3F0">Zona de</span><br>agremiados</h2>
-<div style="flex:1 1 360px;max-width:440px;display:flex;flex-direction:column;gap:16px">
-<p style="margin:0;line-height:1.6;color:#b9b6ae">Entra al portal con tu código y contraseña para ver la información reservada a los miembros.</p>
-<a href="miembros.html" style="display:flex;align-items:center;justify-content:center;height:54px;background:#F4F3F0;color:#111;border-radius:999px;font-size:15px;font-weight:500">Ingresar al portal</a></div>
+<!-- ================= QUÉ ES ================= -->
+<section id="que-es" class="sec qe">
+<div class="wrap">
+<div class="vid" id="vid" data-r="left">
+<div class="bg" id="vbg"></div>
+<span class="vtag" id="vtag">VIDEO PRÓXIMAMENTE</span>
+<button class="play" id="play" type="button" aria-label="Reproducir video"><svg width="26" height="26" viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+<div class="vbar" aria-hidden="true"><span>0:00 / 1:00</span><i></i></div>
 </div>
-<div id="contacto" style="display:flex;flex-wrap:wrap;gap:48px;border-top:1px solid #7A6B5E;padding-top:40px;font-size:14px;line-height:1.9;color:#a8a49b">
-<div style="flex:1 1 200px"><span style="color:#F4F3F0">Escríbenos</span><br><a class="nl" href="https://www.instagram.com/casagremial/" target="_blank" rel="noopener">Instagram @casagremial</a><br><br><span style="color:#F4F3F0">Ubicación</span><br>Tuluá, Valle del Cauca</div>
-<div style="flex:1 1 200px"><span style="color:#F4F3F0">Redes</span><br><a class="nl" href="https://www.instagram.com/casagremial/" target="_blank" rel="noopener">Instagram</a></div>
-<div style="flex:1 1 200px"><span style="color:#F4F3F0">Menú</span><br><a class="nl" href="#que-es">Qué es</a><br><a class="nl" href="#pilares">Pilares</a><br><a class="nl" href="#preguntas">Preguntas</a></div>
-<div style="flex:1 1 200px"><span style="color:#F4F3F0">Legal</span><br>Términos y privacidad<br>próximamente</div></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px"><span style="font-family:'Cormorant Garamond',serif;font-size:clamp(44px,13vw,150px);line-height:.9;letter-spacing:clamp(2px,.6vw,8px);color:#F4F3F0">EL GREMIO</span><span style="font-size:13px;color:#a8a49b">© 2026 El Gremio · Tuluá, Colombia</span></div>
+<div class="qt">
+<p class="eb" data-r="fade">Conoce qué es El Gremio</p>
+<h2 class="h2 split" style="font-size:clamp(38px,5.4vw,64px)"><span class="dk">Entiende qué es El Gremio</span> en un minuto.</h2>
+<p class="lead" data-r style="--d:150">Ofrecemos beneficios reales a nuestros agremiados en educación empresarial, creación de empresa, networking y labor social. Míralo en este video.</p>
+<div class="hl" data-stagger>
+<span data-r><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Formación práctica</span>
+<span data-r><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Red de contactos</span>
+<span data-r><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Impacto social</span>
+</div>
+<div data-r style="--d:300"><a class="pill p-dark mag" href="#pilares">Explorar los pilares <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div>
+</div>
 </section>
 
-
-<a href="https://www.instagram.com/elgremio.usa/" target="_blank" rel="noopener" class="igf" aria-label="Síguenos en Instagram" style="position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.3)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+<!-- ================= CÓMO INGRESAR ================= -->
+<section id="ingreso" class="jr">
+<div class="wrap">
+<p class="eb" data-r="fade">Cómo ser agremiado</p>
+<h2 class="h2 split" style="margin-top:18px"><span class="dk">Tu camino</span><br>hacia El Gremio</h2>
+<div class="steps" id="steps">
+<div class="jl" aria-hidden="true"><i></i></div>
+<div class="sp"><div class="sn" style="--k:0">1</div><div class="tx"><h3>Escríbenos</h3><p>Cuéntanos qué buscas por Instagram @casagremial.</p></div></div>
+<div class="sp"><div class="sn" style="--k:1">2</div><div class="tx"><h3>Inducción de 2 meses</h3><p>El ingreso comienza con un programa para conocer el Gremio.</p></div></div>
+<div class="sp"><div class="sn" style="--k:2">3</div><div class="tx"><h3>Eres agremiado</h3><p>Recibes tu código y contraseña personales.</p></div></div>
+<div class="sp"><div class="sn" style="--k:3">4</div><div class="tx"><h3>Accede al portal</h3><p>Contenido reservado, agenda, recursos y sistema de puntos.</p></div></div>
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#8F7340"},"$preview":{"width":1440,"height":6100}}'>
-class Component extends DCLogic {
-constructor(props){ super(props); this.state = { active: -1, faq: 0, p: 0, hov: false, w: (typeof window !== 'undefined' ? window.innerWidth : 1440), cx: 720, cy: 1220, sw: 1440 };
-this.onScroll = () => { if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0;
-const sc = document.getElementById('scene'), st = document.getElementById('stage'); if (!sc || !st) return;
-const vw = window.innerWidth, vh = window.innerHeight;
-const sr = sc.getBoundingClientRect(), r = st.getBoundingClientRect();
-const cx = r.left - sr.left + r.width / 2, cy = r.top - sr.top + r.height / 2;
-const p = Math.min(1, Math.max(0, -sr.top / Math.max(200, cy - (170 + r.height / 2))));
-const q = this.state;
-if (Math.abs(p - q.p) > 0.002 || vw !== q.w || Math.abs(cx - q.cx) > 1 || Math.abs(cy - q.cy) > 1 || Math.abs(sr.width - q.sw) > 1) this.setState({ p, w: vw, cx, cy, sw: sr.width });
-}); };
+<div class="jcta" data-r>
+<a class="pill p-gold mag" href="https://www.instagram.com/casagremial/" target="_blank" rel="noopener">Escribir por Instagram <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="pill p-ghost mag" href="miembros.html">Ya tengo mi código</a>
+</div>
+</div>
+</section>
+
+<!-- ================= VOCES ================= -->
+<section id="voces" class="sec" style="border-top:0">
+<div class="wrap">
+<div class="vh"><h2 class="h2 split"><span class="dk">Voces</span> de agremiados.</h2><small data-r="fade">Comunidad empresarial · Tuluá, Colombia</small></div>
+<div class="vg" data-stagger>
+<div data-r><div class="vc"><p>Entré buscando contactos y encontré también una ruta clara para ordenar mi negocio.</p><div class="vp"><span class="av">L</span><span><b>Laura</b><small>Emprendedora · Tuluá</small></span></div></div></div>
+<div data-r><div class="vc"><p>Las tertulias y los seminarios me abrieron puertas con otros comerciantes de la región.</p><div class="vp"><span class="av">A</span><span><b>Andrés</b><small>Comerciante · Tuluá</small></span></div></div></div>
+<div data-r><div class="vc"><p>El acompañamiento me ayudó a pasar de una idea a una empresa constituida.</p><div class="vp"><span class="av">M</span><span><b>Marcela</b><small>Nueva empresaria · Tuluá</small></span></div></div></div>
+</div>
+</div>
+</section>
+
+<!-- ================= PREGUNTAS ================= -->
+<section id="preguntas" class="sec">
+<div class="wrap fw">
+<div class="fl">
+<h2 class="h2 split" style="font-size:clamp(42px,7vw,84px)"><span class="dk">Tus preguntas</span><br>respondidas.</h2>
+<div class="fq" id="fq" data-stagger>
+<div class="fi open" data-r><button class="fb" id="fb1" type="button" aria-expanded="true" aria-controls="fa1"><span class="fn">01</span><span class="fqq">¿Qué es El Gremio?</span><span class="pm"></span></button><div class="fa" id="fa1" role="region" aria-labelledby="fb1"><div><p>El Gremio es una comunidad empresarial de Tuluá con cuatro pilares: sistema educativo empresarial, creación de empresa, networking y labor social.</p></div></div></div>
+<div class="fi" data-r><button class="fb" id="fb2" type="button" aria-expanded="false" aria-controls="fa2"><span class="fn">02</span><span class="fqq">¿Quién puede ser agremiado?</span><span class="pm"></span></button><div class="fa" id="fa2" role="region" aria-labelledby="fb2"><div><p>Emprendedores, empresarios y personas que quieren crear su empresa. El ingreso comienza con un programa de inducción de 2 meses.</p></div></div></div>
+<div class="fi" data-r><button class="fb" id="fb3" type="button" aria-expanded="false" aria-controls="fa3"><span class="fn">03</span><span class="fqq">¿Qué beneficios incluye?</span><span class="pm"></span></button><div class="fa" id="fa3" role="region" aria-labelledby="fb3"><div><p>Formación empresarial, acompañamiento para crear empresa, tertulias, seminarios y convenciones, labor social y un sistema de puntos dentro del portal.</p></div></div></div>
+<div class="fi" data-r><button class="fb" id="fb4" type="button" aria-expanded="false" aria-controls="fa4"><span class="fn">04</span><span class="fqq">¿Cómo accedo a la zona de agremiados?</span><span class="pm"></span></button><div class="fa" id="fa4" role="region" aria-labelledby="fb4"><div><p>Con tu código y contraseña en la zona de agremiados. Si aún no los tienes, escríbenos por Instagram @casagremial.</p></div></div></div>
+</div>
+</div>
+<aside class="fc" data-r="right">
+<div class="fim"><img src="img/networking.jpg" alt="Agremiados conversando durante un encuentro de networking" loading="lazy" decoding="async"></div>
+<h3>¿Quieres ser agremiado? Habla con nosotros.</h3>
+<p>Conoce cómo funciona El Gremio y cómo puedes ser parte.</p>
+<a class="pill p-dark mag" style="align-self:flex-start" href="#contacto">Escribir ahora <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</aside>
+</div>
+</section>
+
+<!-- ================= AGREMIADOS / FOOTER ================= -->
+<section id="agremiados" class="ag">
+<div class="wrap">
+<div class="agt">
+<h2 class="split"><span class="dk">Zona de</span><br>agremiados</h2>
+<div class="agr" data-r>
+<p>Entra al portal con tu código y contraseña para ver la información reservada a los miembros.</p>
+<a class="pill p-light mag" href="miembros.html">Ingresar al portal <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</div>
+<footer id="contacto" class="ct" data-r="fade">
+<div><b>Escríbenos</b><br><a href="https://www.instagram.com/casagremial/" target="_blank" rel="noopener">Instagram @casagremial</a><br><br><b>Ubicación</b><br>Tuluá, Valle del Cauca</div>
+<div><b>Redes</b><br><a href="https://www.instagram.com/casagremial/" target="_blank" rel="noopener">Instagram</a></div>
+<div><b>Menú</b><br><a href="#que-es">Qué es</a><br><a href="#pilares">Pilares</a><br><a href="#preguntas">Preguntas</a></div>
+<div><b>Legal</b><br>Términos y privacidad<br>próximamente</div>
+</footer>
+<div class="fm"><span class="wmk" data-letters aria-label="El Gremio">EL GREMIO</span><small>© 2026 El Gremio · Tuluá, Colombia</small></div>
+</div>
+</section>
+</main>
+
+<div class="fab">
+<button id="up" type="button" aria-label="Volver arriba"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<a href="https://www.instagram.com/elgremio.usa/" target="_blank" rel="noopener" aria-label="Síguenos en Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+</div>
+
+<script>
+(() => {
+'use strict';
+/* ===== Configuración editable =====
+   VIDEO: enlace embed de YouTube/Vimeo, p. ej. 'https://www.youtube.com/embed/XXXX' (vacío = "próximamente") */
+const VIDEO = '';
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const html = document.documentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hero = $('#inicio'), logo = $('#logo'), intro = $('#intro');
+
+/* ===== Hero: intro del logo ===== */
+let introDone = false;
+function endIntro() {
+  if (introDone) return; introDone = true;
+  intro.style.display = 'none';
+  logo.style.opacity = '1'; logo.style.transform = ''; logo.style.transition = ''; logo.classList.remove('play');
+  document.body.classList.remove('lock');
+  hero.classList.add('go'); setTimeout(() => hero.classList.add('ready'), 1600);
 }
-componentDidMount(){ window.addEventListener('scroll', this.onScroll, true); window.addEventListener('resize', this.onScroll); this.onScroll(); try { this.intro(); } catch (e) { this.introFail(); } try { this.net(); } catch (e) {} setTimeout(() => this.introFail(), 9500); }
-introFail(){
-const ov = document.getElementById('intro'), logo = document.getElementById('logo');
-if (ov) ov.style.display = 'none';
-if (logo) { logo.style.opacity = '1'; logo.style.transform = ''; logo.style.transition = ''; logo.classList.remove('play'); }
-document.body.style.overflow = '';
+function runIntro() {
+  if (html.classList.contains('nointro')) { endIntro(); return; }
+  try { sessionStorage.setItem('gr_intro', '1'); } catch (e) {}
+  window.scrollTo(0, 0);
+  document.body.classList.add('lock');
+  const r = logo.getBoundingClientRect();
+  logo.style.transform = 'translateY(' + (innerHeight / 2 - (r.top + r.height / 2)) + 'px)';
+  logo.style.opacity = '1';
+  logo.classList.add('play');
+  setTimeout(() => { if (introDone) return; logo.style.transition = 'transform 1s cubic-bezier(.7,0,.2,1)'; logo.style.transform = 'none'; intro.style.transition = 'opacity .9s ease .1s'; intro.style.opacity = '0'; hero.classList.add('go'); }, 3000);
+  setTimeout(endIntro, 4200);
+  intro.addEventListener('click', endIntro);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') endIntro(); }, { once: true });
 }
-net(){
-const c = document.getElementById('net');
-if (!c || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-const ctx = c.getContext('2d'), hero = document.getElementById('inicio'), pts = [], m = { x: -999, y: -999 };
-let w = 0, h = 0;
-const size = () => { const r = c.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); w = r.width; h = r.height; c.width = w * d; c.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-const n = Math.round(w * h / 13000); while (pts.length < n) pts.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28 }); pts.length = n; };
-size(); window.addEventListener('resize', size);
-hero.addEventListener('mousemove', (e) => { const r = c.getBoundingClientRect(); m.x = e.clientX - r.left; m.y = e.clientY - r.top; });
-hero.addEventListener('mouseleave', () => { m.x = -999; m.y = -999; });
-const step = () => {
-requestAnimationFrame(step);
-if (c.getBoundingClientRect().bottom < 0) return;
-ctx.clearRect(0, 0, w, h);
-for (const p of pts) {
-p.x += p.vx; p.y += p.vy;
-if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1;
-const dx = p.x - m.x, dy = p.y - m.y, d = Math.hypot(dx, dy);
-if (d < 120 && d > 0) { p.x += dx / d * 0.6; p.y += dy / d * 0.6; }
+try { runIntro(); } catch (e) { endIntro(); }
+setTimeout(endIntro, 9500);
+
+/* ===== Hero: red de puntos ===== */
+(() => {
+  const c = $('#net'); if (!c || reduce) return;
+  const ctx = c.getContext('2d'), pts = [], m = { x: -999, y: -999 }; let w = 0, h = 0, vis = true;
+  const size = () => { const r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); w = r.width; h = r.height; c.width = w * d; c.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    const n = Math.min(90, Math.round(w * h / 13000)); while (pts.length < n) pts.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28 }); pts.length = n; };
+  size(); addEventListener('resize', size);
+  new IntersectionObserver((e) => { vis = e[0].isIntersecting; }).observe(hero);
+  hero.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); m.x = e.clientX - r.left; m.y = e.clientY - r.top; hero.style.setProperty('--mx', m.x + 'px'); hero.style.setProperty('--my', m.y + 'px'); });
+  hero.addEventListener('pointerleave', () => { m.x = m.y = -999; });
+  (function step() {
+    requestAnimationFrame(step);
+    if (!vis || document.hidden) return;
+    ctx.clearRect(0, 0, w, h);
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1;
+      const dx = p.x - m.x, dy = p.y - m.y, d = Math.hypot(dx, dy);
+      if (d < 120 && d > 0) { p.x += dx / d * .6; p.y += dy / d * .6; }
+    }
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i];
+      ctx.fillStyle = 'rgba(233,185,73,.45)'; ctx.beginPath(); ctx.arc(a.x, a.y, 1.5, 0, 6.283); ctx.fill();
+      for (let k = i + 1; k < pts.length; k++) { const b = pts[k], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 130) { ctx.strokeStyle = 'rgba(233,185,73,' + ((1 - d / 130) * .14).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
+      const dm = Math.hypot(a.x - m.x, a.y - m.y);
+      if (dm < 170) { ctx.strokeStyle = 'rgba(194,168,120,' + ((1 - dm / 170) * .5).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(m.x, m.y); ctx.stroke(); }
+    }
+  })();
+})();
+
+/* ===== Revelado al hacer scroll ===== */
+function splitWords(el) {
+  let i = 0;
+  const walk = (n) => [...n.childNodes].forEach((c) => {
+    if (c.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach((t) => { if (!t) return; if (/^\s+$/.test(t)) { f.append(' '); return; }
+        const o = document.createElement('span'); o.className = 'wm'; const s = document.createElement('span'); s.className = 'wi'; s.style.setProperty('--i', i++); s.textContent = t; o.append(s); f.append(o); });
+      c.replaceWith(f);
+    } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+  });
+  walk(el);
 }
-for (let i = 0; i < pts.length; i++) {
-const a = pts[i];
-ctx.fillStyle = 'rgba(233,185,73,.45)'; ctx.beginPath(); ctx.arc(a.x, a.y, 1.5, 0, 6.283); ctx.fill();
-for (let k = i + 1; k < pts.length; k++) { const b = pts[k], d = Math.hypot(a.x - b.x, a.y - b.y);
-if (d < 130) { ctx.strokeStyle = 'rgba(233,185,73,' + ((1 - d / 130) * 0.14).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
-const dm = Math.hypot(a.x - m.x, a.y - m.y);
-if (dm < 170) { ctx.strokeStyle = 'rgba(194,168,120,' + ((1 - dm / 170) * 0.5).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(m.x, m.y); ctx.stroke(); }
+function splitLetters(el) {
+  const t = el.textContent; el.textContent = '';
+  [...t].forEach((ch, i) => { const s = document.createElement('span'); s.className = 'lt'; s.style.setProperty('--i', i); s.setAttribute('aria-hidden', 'true'); s.textContent = ch === ' ' ? '\u00A0' : ch; el.append(s); });
 }
-};
-step();
+$$('.split').forEach(splitWords);
+$$('[data-letters]').forEach(splitLetters);
+$$('[data-stagger]').forEach((p) => $$(':scope > [data-r]', p).forEach((c, i) => c.style.setProperty('--d', i * 110)));
+
+function count(el) {
+  const n = +el.dataset.count, t0 = performance.now();
+  const f = (t) => { const p = Math.min((t - t0) / 1500, 1); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
 }
-intro(){
-const logo = document.getElementById('logo'), ov = document.getElementById('intro');
-if (!logo || !ov) return;
-if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.introFail(); return; }
-window.scrollTo(0, 0);
-document.body.style.overflow = 'hidden';
-const r = logo.getBoundingClientRect();
-logo.style.transform = 'translateY(' + (window.innerHeight / 2 - (r.top + r.height / 2)) + 'px)';
-logo.style.opacity = '1';
-logo.classList.add('play');
-setTimeout(() => { logo.style.transition = 'transform 1s cubic-bezier(.7,0,.2,1)'; logo.style.transform = 'none'; ov.style.transition = 'opacity .9s ease .1s'; ov.style.opacity = '0'; }, 3200);
-setTimeout(() => this.introFail(), 4300);
-}
-componentWillUnmount(){ window.removeEventListener('scroll', this.onScroll, true); window.removeEventListener('resize', this.onScroll); }
-renderVals() {
-const accent = this.props.accent ?? '#111111';
-const P = [
-{ anchor:'educacion', img:'img/educacion.jpg', title:'Educación empresarial', icon:'M2 9l10-5 10 5-10 5z M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5', text:'Formación práctica para quienes dirigen o quieren dirigir un negocio.' },
-{ anchor:'empresa', img:'img/empresa.jpg', title:'Creación de empresa', icon:'M4 21V4h10v17 M14 9h6v12 M4 21h16 M8 8h2 M8 12h2 M8 16h2', text:'Acompañamiento para convertir una idea en una empresa constituida.' },
-{ anchor:'networking', img:'img/networking.jpg', title:'Networking', icon:'M12 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5z M5 15.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5z M19 15.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5z M12 8.5v3 M7 15.5l3.5-4 M17 15.5l-3.5-4', text:'Espacios para conocer, conectar y hacer negocios con otros agremiados.' },
-{ anchor:'social', img:'img/social.jpg', title:'Labor social', icon:'M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z', text:'Iniciativas con las que el Gremio aporta a la comunidad.' }
-];
-const off = [64, 16, 16, 64];
-const a = this.state.active;
-const tones = ['#e6e3dc', '#dcd8cd', '#e0ddd5', '#d6d2c6'];
-const pr = this.state.p;
-const X1 = [-205, 205, -205, 205], Y1 = [-165, -165, 165, 165], R1 = [0, 0, 0, 0];
-const X0 = [-10, 8, -6, 12], Y0 = [8, -6, 10, -8], R0 = [-5, 4, -3, 6];
-const ease = (t) => 1 - Math.pow(1 - t, 3);
-const items = P.map((p, i) => {
-const on = i === a;
-const t = ease(Math.min(1, Math.max(0, (pr - (3 - i) * 0.15) / 0.45)));
-const L = (a, b) => a + (b - a) * t;
-return { ...p, num: '0' + (i + 1), tone: tones[i],
-photoStyle: "position:absolute;inset:0;background:url('" + p.img + "') center/cover no-repeat",
-cardStyle: 'position:absolute;left:50%;top:50%;width:380px;background:#fff;border:1px solid #E5DACA;border-radius:26px;padding:10px;box-sizing:border-box;box-shadow:0 14px 40px rgba(0,0,0,.10);will-change:transform;z-index:' + (i + 1) + ';transform:translate(-50%,-50%) translate(' + L(X0[i], X1[i]).toFixed(1) + 'px,' + L(Y0[i], Y1[i]).toFixed(1) + 'px) rotate(' + L(R0[i], R1[i]).toFixed(2) + 'deg)',
-hover: () => this.setState({ active: i }),
-iconColor: on ? '#fff' : '#111',
-wrapStyle: 'display:flex;align-items:center;gap:20px;position:relative;transform:translateX(-' + off[i] + 'px);transition:opacity .3s;opacity:' + (on ? 1 : 0.5),
-dotStyle: 'position:absolute;left:-28px;width:8px;height:8px;border-radius:50%;background:' + accent + ';opacity:' + (on ? 1 : 0),
-circleStyle: 'flex:0 0 60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid #111;background:' + (on ? accent : '#fff'),
-labelStyle: "font-family:'Inter Tight',sans-serif;letter-spacing:-.02em;font-size:32px;color:" + (on ? '#111' : '#8a8a85') };
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  $$('[data-count]', e.target).forEach(count); if (e.target.dataset.count) count(e.target);
+  io.unobserve(e.target);
+}), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+$$('[data-r],.split,[data-letters],.steps,.eb').forEach((e) => io.observe(e));
+if (reduce) $$('[data-count]').forEach((e) => { e.textContent = e.dataset.count; });
+
+/* ===== Marquee: duplicar contenido ===== */
+$$('.mq').forEach((t) => { t.innerHTML += t.innerHTML; });
+
+/* ===== Pilares ===== */
+(() => {
+  const pg = $('#pgrid'), tabs = $$('.pb', pg), imgs = $$('.pv img'), pvt = $('#pvt'), pvn = $('#pvn'), pvc = $('#pvc'), pvi = $('#pvi');
+  let cur = 0;
+  function sel(i) {
+    cur = (i + tabs.length) % tabs.length;
+    tabs.forEach((b, k) => { const on = k === cur; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    imgs.forEach((m, k) => m.classList.toggle('on', k === cur));
+    const b = tabs[cur];
+    pvt.textContent = b.dataset.t; pvn.textContent = '0' + (cur + 1) + ' / 0' + tabs.length;
+    pvc.textContent = ''; b.dataset.b.split('|').forEach((x) => { const s = document.createElement('span'); s.className = 'chp'; s.textContent = x; pvc.append(s); });
+    pvi.classList.remove('sw'); void pvi.offsetWidth; pvi.classList.add('sw');
+  }
+  tabs.forEach((b, i) => { b.addEventListener('click', () => sel(i)); b.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); sel(cur + 1); tabs[cur].focus(); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); sel(cur - 1); tabs[cur].focus(); } }); });
+  pg.addEventListener('animationend', (e) => { if (e.animationName === 'fill') sel(cur + 1); });
+  new IntersectionObserver((e) => pg.classList.toggle('paused', !e[0].isIntersecting), { threshold: .3 }).observe(pg);
+  $$('[data-go]').forEach((a) => a.addEventListener('click', () => sel(+a.dataset.go)));
+  sel(0);
+})();
+
+/* ===== Video ===== */
+(() => {
+  const p = $('#play'), v = $('#vid'), tag = $('#vtag');
+  p.addEventListener('click', () => {
+    if (VIDEO) { const f = document.createElement('iframe'); f.src = VIDEO + (VIDEO.includes('?') ? '&' : '?') + 'autoplay=1'; f.title = 'Video de El Gremio'; f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; v.append(f); return; }
+    tag.textContent = 'MUY PRONTO COMPARTIREMOS EL VIDEO';
+    p.animate([{ transform: 'scale(1)' }, { transform: 'scale(.88)' }, { transform: 'scale(1)' }], { duration: 350 });
+  });
+})();
+
+/* ===== FAQ ===== */
+(() => {
+  const items = $$('.fi');
+  items.forEach((it) => $('.fb', it).addEventListener('click', () => {
+    const open = it.classList.contains('open');
+    items.forEach((o) => { o.classList.remove('open'); $('.fb', o).setAttribute('aria-expanded', 'false'); });
+    if (!open) { it.classList.add('open'); $('.fb', it).setAttribute('aria-expanded', 'true'); }
+  }));
+})();
+
+/* ===== Menú móvil ===== */
+(() => {
+  const b = $('#burger'), set = (o) => { html.classList.toggle('open', o); document.body.classList.toggle('lock', o); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú'); };
+  b.addEventListener('click', () => set(!html.classList.contains('open')));
+  $$('#mnav a').forEach((a) => a.addEventListener('click', () => set(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  addEventListener('resize', () => { if (innerWidth > 980) set(false); });
+})();
+
+/* ===== Navegación activa ===== */
+(() => {
+  const links = $$('.nav a'), map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  const o = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const a = map.get(e.target.id); links.forEach((l) => l.classList.toggle('on', l === a)); } }), { rootMargin: '-45% 0px -50% 0px' });
+  ['que-es', 'pilares', 'ingreso', 'voces', 'preguntas'].forEach((id) => { const s = document.getElementById(id); if (s) o.observe(s); });
+  const ct = $('#contacto'); if (ct) o.observe(ct);
+})();
+
+/* ===== Scroll: header, progreso, parallax ===== */
+(() => {
+  const hd = $('#hd'), prog = $('.prog'), up = $('#up'), hsub = $('#hsub'), vbg = $('#vbg'), vid = $('#vid');
+  let tick = false;
+  const on = () => { tick = false;
+    const y = scrollY, m = document.documentElement.scrollHeight - innerHeight;
+    hd.classList.toggle('solid', y > 40);
+    prog.style.width = (m > 0 ? y / m * 100 : 0) + '%';
+    up.classList.toggle('on', y > 700);
+    if (!reduce) {
+      if (y < innerHeight) { hsub.style.transform = 'translateY(' + (y * .22).toFixed(1) + 'px)'; hsub.style.opacity = Math.max(0, 1 - y / (innerHeight * .8)).toFixed(3); }
+      const r = vid.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) vbg.style.setProperty('--py', ((r.top + r.height / 2 - innerHeight / 2) * -.08).toFixed(1) + 'px');
+    }
+  };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(on); } }, { passive: true });
+  addEventListener('resize', on); on();
+  up.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+})();
+
+/* ===== Botones magnéticos (solo con mouse) ===== */
+if (!reduce && matchMedia('(pointer:fine)').matches) $$('.mag').forEach((el) => {
+  el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .18).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * .28).toFixed(1) + 'px)'; });
+  el.addEventListener('pointerleave', () => { el.style.transform = ''; });
 });
-const m = this.state.w < 760;
-const C = m ? { x: 190, y: 430 } : { x: 500, y: 350 };
-const pos = m ? [{ x: 100, y: 300 }, { x: 280, y: 300 }, { x: 100, y: 560 }, { x: 280, y: 560 }] : [{ x: 300, y: 230 }, { x: 700, y: 220 }, { x: 270, y: 500 }, { x: 730, y: 510 }];
-const kidOff = [[[-150, 80], [-80, 140]], [[170, -20], [150, 60]], [[-150, -20], [-120, 60]], [[160, -30], [140, 50]]];
-const ln = (x1, y1, x2, y2, on) => { const dx = x2 - x1, dy = y2 - y1; return 'position:absolute;left:' + x1 + 'px;top:' + y1 + 'px;width:' + Math.hypot(dx, dy).toFixed(1) + 'px;height:1px;transform-origin:0 0;transform:rotate(' + (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(2) + 'deg);background:' + (on ? '#111' : '#9a9a96'); };
-const nodes = P.map((p, i) => { const on = a === i; return { title: p.title, icon: p.icon, pick: () => this.setState({ active: i }),
-iconColor: on ? '#111' : '#a8a8a2',
-nodeStyle: 'position:absolute;left:' + pos[i].x + 'px;top:' + pos[i].y + 'px;transform:translate(-50%,-50%);z-index:2;background:#EFE4D3;border:0;padding:6px ' + (m ? 2 : 12) + 'px;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer',
-labelStyle: "font-family:'Inter Tight',sans-serif;font-size:17px;letter-spacing:-.01em;color:" + (on ? '#111' : '#4a4a46') }; });
-const lines = pos.map((q, i) => ({ style: ln(C.x, C.y, q.x, q.y, a === i) }));
-const BEN = [['Programa de inducción · 2 meses', 'Seminarios'], ['De la idea a la empresa', 'Asesoría para constituirla'], ['Tertulias y seminarios', 'Convenciones'], ['Iniciativas comunitarias', 'Voluntariado']];
-const kids = [], kidLines = [];
-if (a >= 0) kidOff[a].forEach((o, k) => { const kx = m ? (a % 2 ? 255 : 125) : pos[a].x + o[0], ky = m ? pos[a].y + (a < 2 ? -1 : 1) * (70 + k * 48) : pos[a].y + o[1];
-kidLines.push({ style: ln(pos[a].x, pos[a].y, kx, ky, false) });
-kids.push({ label: BEN[a][k], style: 'position:absolute;left:' + kx + 'px;top:' + ky + 'px;transform:translate(-50%,-50%);z-index:2;border-radius:8px;padding:7px 14px;font-size:14px;white-space:nowrap;' + (k === 0 ? 'background:#111;color:#fff' : 'background:#EFE4D3;border:1px solid #9a9a96;color:#6f6f6a') }); });
-const gW = m ? 380 : 1000, gH = m ? 710 : 640;
-const gsc = Math.min(1, Math.max(0.3, (this.state.w - (m ? 40 : 96)) / gW));
-const panelH = (gH * gsc).toFixed(0);
-const descStyle = 'position:absolute;z-index:3;' + (m ? 'left:20px;right:20px;top:24px' : 'left:40px;top:32px;max-width:480px');
-const coreStyle = 'position:absolute;left:' + C.x + 'px;top:' + C.y + "px;transform:translate(-50%,-50%);z-index:2;background:#EFE4D3;padding:6px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;white-space:nowrap;font-family:'Inter Tight',sans-serif;font-size:17px;letter-spacing:-.01em;color:#111";
-const graphStyle = 'position:absolute;left:50%;top:0;width:' + gW + 'px;height:' + gH + 'px;transform:translateX(-50%) scale(' + gsc.toFixed(3) + ');transform-origin:top center';
-const desc = a >= 0 ? P[a].text : 'Cuatro pilares sostienen El Gremio. ' + (m ? 'Toca' : 'Pasa el mouse sobre') + ' cada uno para conocerlo.';
-const q2 = this.state, sc2 = Math.min(1, Math.max(0.3, (q2.w - 40) / 900));
-const pileX = q2.sw - Math.min(360, q2.sw * 0.28), pileY = 540;
-const lp = (a, b, t) => a + (b - a) * t;
-items.forEach((it, i) => {
-const t = ease(Math.min(1, Math.max(0, (q2.p - (3 - i) * 0.12) / 0.5)));
-const x = lp(pileX + X0[i], q2.cx + X1[i] * sc2, t);
-const y = pileY + (q2.cy - pileY) * q2.p + lp(Y0[i], Y1[i] * sc2, t);
-it.deckStyle = 'position:absolute;left:0;top:0;width:380px;pointer-events:auto;background:#fff;border:1px solid #E5DACA;border-radius:26px;padding:10px;box-sizing:border-box;box-shadow:0 14px 40px rgba(0,0,0,.12);will-change:transform;z-index:' + (i + 1) + ';transform:translate(-50%,-50%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + lp(R0[i], 0, t).toFixed(2) + 'deg) scale(' + lp(0.55, sc2, t).toFixed(3) + ')';
-});
-if (q2.w < 760) { const W = Math.min(q2.w - 40, 460), H = 290, G = 24, tot = 4 * H + 3 * G, s0 = 0.42, px = q2.sw - W * s0 / 2 - 20;
-items.forEach((it, i) => {
-const t = ease(Math.min(1, Math.max(0, (q2.p - (3 - i) * 0.12) / 0.5)));
-const x = lp(px + X0[i], q2.cx, t);
-const y = pileY + (q2.cy - pileY) * q2.p + lp(Y0[i], -tot / 2 + H / 2 + i * (H + G), t);
-it.deckStyle = 'position:absolute;left:0;top:0;width:' + W + 'px;height:' + H + 'px;pointer-events:auto;background:#fff;border:1px solid #E5DACA;border-radius:26px;padding:10px;box-sizing:border-box;box-shadow:0 14px 40px rgba(0,0,0,.12);will-change:transform;z-index:' + (i + 1) + ';transform:translate(-50%,-50%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + lp(R0[i], 0, t).toFixed(2) + 'deg) scale(' + lp(s0, 1, t).toFixed(3) + ')';
-}); }
-const mob = this.state.w < 760;
-const Q = ['¿Qué es El Gremio?', '¿Quién puede ser agremiado?', '¿Qué beneficios incluye?', '¿Cómo accedo a la zona de agremiados?'];
-const ANS = ['El Gremio es una comunidad empresarial de Tuluá con cuatro pilares: sistema educativo empresarial, creación de empresa, networking y labor social.', 'Emprendedores, empresarios y personas que quieren crear su empresa. El ingreso comienza con un programa de inducción de 2 meses.', 'Formación empresarial, acompañamiento para crear empresa, tertulias, seminarios y convenciones, labor social y un sistema de puntos dentro del portal.', 'Con tu código y contraseña en la zona de agremiados. Si aún no los tienes, escríbenos por Instagram @casagremial.'];
-const voices = [{ t: 'Entré buscando contactos y encontré también una ruta clara para ordenar mi negocio.', n: 'Laura', r: 'Emprendedora · Tuluá' }, { t: 'Las tertulias y los seminarios me abrieron puertas con otros comerciantes de la región.', n: 'Andrés', r: 'Comerciante · Tuluá' }, { t: 'El acompañamiento me ayudó a pasar de una idea a una empresa constituida.', n: 'Marcela', r: 'Nueva empresaria · Tuluá' }];
-const faqs = Q.map((q, i) => ({ q, a: ANS[i], n: '0' + (i + 1), open: this.state.faq === i, sign: this.state.faq === i ? '−' : '+', toggle: () => this.setState({ faq: this.state.faq === i ? -1 : i }) }));
-const sc = Math.min(1, Math.max(0.3, (this.state.w - 40) / 900));
-const stageStyle = 'position:relative;width:900px;height:640px;flex:0 0 auto;margin-top:8px;transform:scale(' + sc.toFixed(3) + ');transform-origin:top center';
-return { accent, items, faqs, voices, stageStyle: mob ? 'position:relative;width:100%;height:' + (4 * 290 + 3 * 24) + 'px;margin-top:12px' : stageStyle, mob, desk: true, descStyle, coreStyle, deck: true, nodes, lines, kids, kidLines, desc, panelH, graphStyle, showCta: a >= 0, ctaHref: a >= 0 ? P[a].anchor : '' };
-}
-}
+})();
 </script>
 </body>
 </html>
