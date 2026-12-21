@@ -353,83 +353,63 @@ button.mm-n{cursor:pointer}
 @keyframes mmk{from{opacity:0;scale:.8}}
 @media(max-width:760px){.mm-st{width:380px;height:710px}.mm-desc{left:20px;right:20px;top:24px}.mm-desc p{font-size:17px}.mm-n{font-size:15px;padding:6px 2px}}
 
-/* ===== Paleta crema y pastel ===== */
-:root{--cream:#FBF7F2;--sand:#F3E9E2;--line:#EADFD6;--muted:#5d5451;--soft:#918683;--gold:#DDB9A5;--gold2:#EBD0C0;--accent:#8C6256;--brown:#6F5C5B;--blush:#F2DEDA;--salvia:#DCE3D5;--lavanda:#E2DDEA;--mantequilla:#F4E7C8}
-/* El intro y el inicio conservan el dorado original */
+/* ===== Color: marfil de fondo, crema en bloques y tarjetas, café como único acento ===== */
+:root{--marfil:#F8F4EA;--crema:#F6E9D5;--borde:#E8DAC2;--camel:#C5AA85;--cafe:#7A6046;--tinta:#2A241E;
+--cream:var(--marfil);--sand:var(--crema);--line:var(--borde);--muted:#5f564c;--soft:#8d8275;--gold:#C5AA85;--gold2:#E5D6B8;--accent:var(--cafe);--brown:#3B3027}
 .hero,#intro{--gold:#E9B949;--gold2:#f2c65a}
-.h2{color:#B29C93}
-.p-gold:hover{box-shadow:0 10px 30px rgba(190,140,118,.35)}
-.hero .p-gold:hover{box-shadow:0 10px 34px rgba(233,185,73,.4)}
+body{color:var(--tinta)}
+.h2{color:#AE9474}.h2 .dk{color:var(--tinta)}
+.sec,.stats{border-top:0}
+.p-dark,.p-light{transition:.3s}
+.p-dark{background:var(--tinta)}
+.p-gold:hover{box-shadow:0 10px 26px rgba(122,96,70,.22)}
 
-/* Cómo ingresar: de negro a rosa crema */
-.jr{background:var(--blush);color:#2b2524}
-.jr::before{background:radial-gradient(closest-side,rgba(255,255,255,.7),transparent)}
-.jr .h2{color:#A9877F}.jr .h2 .dk{color:#2b2524}
-.jr .eb,.js .jr .eb{color:var(--muted)}
-.jl{background:#dcc1bb}
-.jl i{background:linear-gradient(90deg,#B98577,#DDB9A5);box-shadow:none}
-.sn{background:var(--blush);border-color:#d3b5ae;color:var(--muted)}
-.steps.in .sn{background:#fff;border-color:#B98577;color:var(--accent);box-shadow:0 0 0 6px rgba(255,255,255,.45)}
-.sp p{color:var(--muted)}
-.jr .p-gold{background:#2b2524;color:#fff}
-.jr .p-ghost{border-color:#8C6256;color:#2b2524;background:transparent}
-.jr .p-ghost:hover{background:#fff}
+/* menú claro al bajar */
+.hd.solid{background:rgba(248,244,234,.94);color:var(--tinta);box-shadow:0 1px 0 var(--borde)}
+.hd.solid .p-light{background:var(--tinta);color:#fff}
+.hd.solid .burger{border-color:var(--camel)}
+.hd.solid .burger span{background:var(--tinta)}
+.open .hd .burger span{background:#fff}
 
-.ag::before{background:radial-gradient(closest-side,rgba(235,208,192,.22),transparent)}
-.ct{border-top-color:#8d7a78}
-.st:nth-child(1) b{color:#8C6256}.st:nth-child(2) b{color:#6E7F63}.st:nth-child(3) b{color:#74688C}.st:nth-child(4) b{color:#96763A}
-.vc:nth-child(1){background:#fff}
-.vg>div:nth-child(1) .av{background:var(--blush)}.vg>div:nth-child(2) .av{background:var(--salvia)}.vg>div:nth-child(3) .av{background:var(--lavanda)}
-
-/* Un pastel para cada pilar */
-.mm-n[data-p="0"]{--pa:var(--blush)}.mm-n[data-p="1"]{--pa:var(--salvia)}.mm-n[data-p="2"]{--pa:var(--lavanda)}.mm-n[data-p="3"]{--pa:var(--mantequilla)}
-.mm-n i{background:var(--pa,#fff);border-color:#8C6256;color:#3d3331}
-.mm-n.on i{background:var(--pa,#2b2524);color:#2b2524;box-shadow:0 0 0 6px #fff}
-.mm-n:not([data-p]) i{background:#2b2524;border-color:#2b2524;color:var(--gold2);box-shadow:none}
-.jr .wrap{position:relative}
-.hd.solid{background:rgba(82,66,65,.92)}
-@media(max-width:980px){.js .fc[data-r=right]:not(.in){transform:translateY(32px)}}
-/* ===== Gama de beiges: marfil de fondo y crema como protagonista ===== */
-:root{--marfil:#F5F0E1;--crema:#FDEBD3;--champagne:#E5D6B8;--camel:#C5AA85;--cream:var(--marfil);--sand:var(--crema);--line:#E5D6B8;--blush:#FDEBD3;--brown:#6E5A48;--muted:#5C5248;--accent:#806444}
-.h2{color:#A68C6D}
-.mqc,.vc,.fc,.hl span,.vc:nth-child(1){background:var(--crema);border-color:var(--champagne)}
-.stats,#preguntas{background:var(--marfil)}
-#que-es,#voces{background:var(--crema)}
-#voces .vc,#que-es .hl span{background:var(--marfil)}
-.fim{background:var(--marfil)}
-.fim img{mix-blend-mode:multiply}
-.p-light,.fab button{background:var(--marfil)}
-.vplay{background:var(--marfil)}
-.jr{background:var(--crema)}
-.jr .h2{color:#A68C6D}
-.jl{background:var(--champagne)}
-.sn{background:var(--crema);border-color:var(--camel)}
-.steps.in .sn{background:var(--marfil);border-color:#A68C6D}
-.jl i{background:linear-gradient(90deg,#A68C6D,#C5AA85)}
-.jr .p-ghost:hover{background:var(--marfil)}
-.hd.solid{background:rgba(92,75,60,.93)}
-.mm-n.on i{box-shadow:0 0 0 6px var(--marfil)}
-.jr::before{background:radial-gradient(closest-side,rgba(245,240,225,.8),transparent)}
-/* ===== Ritmo: marfil y crema se alternan sección por sección ===== */
-.stats,.mqw{background:var(--marfil)}
-#pilares{background:var(--crema);--sand:var(--marfil);border-top:0!important}
-#que-es{background:var(--marfil);border-top:0}
-.jr{background:var(--crema);margin:0;border-radius:0}
-#voces{background:var(--marfil);border-top:0!important}
-#preguntas{background:var(--crema);border-top:0}
-.ag{margin-top:0;border-radius:0}
-/* Las tarjetas van en el color contrario al de su sección */
-.mqc,#que-es .hl span,#voces .vc{background:var(--crema)}
-.fc{background:var(--marfil)}
-.fim{background:var(--crema)}
+/* bloques y tarjetas */
+.mqc,.vc,.fc{background:var(--crema);border-color:var(--borde)}
+.hl span{background:transparent;border-color:var(--camel)}
+.fim{background:var(--marfil)}.fim img{mix-blend-mode:multiply}
+.av{background:var(--marfil);color:var(--cafe)}
+.vc::before{color:#E5D6B8}
+.fab button{background:#fff}
 .pm{border-color:var(--camel)}
-/* Cuadro del video en beige, sin gris */
-.vid{background:var(--champagne);box-shadow:0 24px 60px rgba(110,90,72,.16)}
-.vid .bg{background:url(img/empresa.jpg) center/cover;mix-blend-mode:multiply;opacity:.55}
-.vtag,.vbar{color:#4a3d31}
-.vbar i{background:#bfa985}.vbar i::after{background:#6E5A48}
-.vplay::before,.vplay::after{border-color:rgba(110,90,72,.55)}
-.vg>div:nth-child(1) .av{background:#F1D5BF}
+
+/* video en beige */
+.vid{background:var(--crema);box-shadow:none;border:1px solid var(--borde)}
+.vid .bg{background:url(img/empresa.jpg) center/cover;mix-blend-mode:multiply;opacity:.12}
+.vtag,.vbar{color:var(--cafe)}
+.vbar i{background:var(--borde)}.vbar i::after{background:var(--cafe)}
+.vplay{background:var(--tinta)}.vplay svg{fill:#fff}
+.vplay::before,.vplay::after{border-color:rgba(122,96,70,.5)}
+
+/* cómo ingresar: un solo bloque crema */
+.jr{background:var(--crema);color:var(--tinta)}
+.jr::before{display:none}.jr .wrap{position:relative}
+.jr .h2{color:#AE9474}.jr .h2 .dk{color:var(--tinta)}
+.jr .eb,.js .jr .eb{color:var(--muted)}
+.jl{background:var(--camel)}.jl i{background:var(--cafe);box-shadow:none}
+.sn{background:var(--crema);border-color:var(--camel);color:var(--cafe)}
+.steps.in .sn{background:var(--marfil);border-color:var(--cafe);color:var(--cafe);box-shadow:none}
+.sp p{color:var(--muted)}
+.jr .p-gold{background:var(--tinta);color:#fff}
+.jr .p-ghost{border-color:var(--cafe);color:var(--tinta);background:transparent}
+
+/* mapa de pilares, sin colores extra */
+.mm-n i{background:var(--marfil);border-color:var(--camel);color:var(--cafe)}
+.mm-n.on i{background:var(--tinta);border-color:var(--tinta);color:#E5D6B8}
+.mm-n:not([data-p]) i{background:var(--cafe);border-color:var(--cafe);color:#fff}
+.mm-ln{background:var(--camel)}.mm-ln.on{background:var(--tinta)}
+.mm-k{border-color:var(--camel)}.mm-k.first{background:var(--tinta);border-color:var(--tinta)}
+
+.ag::before{background:radial-gradient(closest-side,rgba(229,214,184,.14),transparent)}
+.ct{border-top-color:#6b5a49}
+@media(max-width:980px){.js .fc[data-r=right]:not(.in){transform:translateY(32px)}}
 </style>
 </head>
 <body>
