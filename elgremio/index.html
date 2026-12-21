@@ -554,8 +554,8 @@ function runIntro() {
   logo.style.transform = 'translateY(' + (innerHeight / 2 - (r.top + r.height / 2)) + 'px)';
   logo.style.opacity = '1';
   logo.classList.add('play');
-  setTimeout(() => { if (introDone) return; logo.style.transition = 'transform 1s cubic-bezier(.7,0,.2,1)'; logo.style.transform = 'none'; intro.style.transition = 'opacity .9s ease .1s'; intro.style.opacity = '0'; hero.classList.add('go'); }, 3000);
-  setTimeout(endIntro, 4200);
+  setTimeout(() => { if (introDone) return; logo.style.transition = 'transform 1s cubic-bezier(.7,0,.2,1)'; logo.style.transform = 'none'; intro.style.transition = 'opacity .9s ease .1s'; intro.style.opacity = '0'; }, 3000);
+  setTimeout(endIntro, 4100);
   intro.addEventListener('click', endIntro);
   addEventListener('keydown', (e) => { if (e.key === 'Escape') endIntro(); }, { once: true });
 }
